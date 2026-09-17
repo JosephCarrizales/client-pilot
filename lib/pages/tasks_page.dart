@@ -3,6 +3,7 @@ import 'package:client_pilot/pages/add_task.dart';
 import 'package:client_pilot/data/app_data.dart';
 import 'package:client_pilot/widgets/task_completion_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 class TasksPage extends StatefulWidget {
   const TasksPage({super.key});
@@ -46,9 +47,9 @@ class _TasksPageState extends State<TasksPage> {
   // This helper maps priority to the right theme color.
   Color _priorityColor(String? priority) {
     switch (priority) {
-      case 'High':  return const Color(0xFFF87171); // red
-      case 'Low':   return const Color(0xFF4ADE80); // green
-      default:      return const Color(0xFFF59E0B); // amber for Normal
+      case 'High':  return AppColors.danger; // red
+      case 'Low':   return AppColors.success;
+      default:      return AppColors.warning; // amber for Normal
     }
   }
 
@@ -91,7 +92,7 @@ class _TasksPageState extends State<TasksPage> {
                 ),
                 const Spacer(),
                 Text('${tasks.length} total',
-                  style: const TextStyle(fontSize: 12.0, color: Color(0xFF64748B)),
+                  style: const TextStyle(fontSize: 12.0, color: AppColors.muted),
                 ),
               ],
             ),
@@ -104,9 +105,9 @@ class _TasksPageState extends State<TasksPage> {
                 child: Container(
                   height: 45.0,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF13161E),
-                    //borderRadius: BorderRadius.circular(10.0),
-                    border: Border.all(color: const Color(0xFF252836), width: 1.0),
+                    color: AppColors.card,
+                    //borderRadius: BorderRadius.circular(6.0),
+                    border: Border.all(color: AppColors.border, width: 1.0),
                   ),
                   child: TextField(
                     onChanged: (value) {
@@ -114,8 +115,8 @@ class _TasksPageState extends State<TasksPage> {
                     },
                     decoration: const InputDecoration(
                       hintText: 'Search tasks...',
-                      hintStyle: TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
-                      prefixIcon: Icon(Icons.search, color: Color(0xFF64748B)),
+                      hintStyle: TextStyle(color: AppColors.muted, fontSize: 14.0),
+                      prefixIcon: Icon(Icons.search, color: AppColors.muted),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 12.0),
                     ),
@@ -144,10 +145,10 @@ class _TasksPageState extends State<TasksPage> {
                   height: 45.0,
                   width: 45.0,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF4ADE80),
-                    borderRadius: BorderRadius.circular(10.0),
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
-                  child: const Icon(Icons.add, color: Color(0xFF0B0D12)),
+                  child: const Icon(Icons.add, color: AppColors.background),
                 ),
               ),
             ],
@@ -186,13 +187,13 @@ class _TasksPageState extends State<TasksPage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF13161E),
-        borderRadius: BorderRadius.circular(10.0),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(6.0),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(10.0),
+          borderRadius: BorderRadius.circular(6.0),
           onTap: () async {
             final client = _clients[task['clientName']] ?? {};
 
@@ -232,7 +233,7 @@ class _TasksPageState extends State<TasksPage> {
                       padding: EdgeInsets.all(4.0),
                       child: Icon(
                         Icons.check_circle_outline,
-                        color: Color(0xFF64748B),
+                        color: AppColors.muted,
                         size: 28.0,
                       ),
                     ),
@@ -253,13 +254,13 @@ class _TasksPageState extends State<TasksPage> {
                       Text(task['clientName']!,
                         style: const TextStyle(
                           fontSize: 12.0,
-                          color: Color(0xFF64748B),
+                          color: AppColors.muted,
                         ),
                       ),
                       Text('Due ${_formatDueDate(task['dueDate'])}',
                         style: const TextStyle(
                           fontSize: 11.0,
-                          color: Color(0xFF64748B),
+                          color: AppColors.muted,
                         ),
                       ),
                     ],

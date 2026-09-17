@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/tasks_detail_page.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 import 'package:client_pilot/data/app_data.dart';
@@ -229,7 +230,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     Text('${_unread.length} unread',
                       style: const TextStyle(
                         fontSize: 12.0,
-                        color: Color(0xFF64748B),
+                        color: AppColors.muted,
                       ),
                     ),
                 ],
@@ -240,16 +241,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
             Container(
               decoration: const BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(color: Color(0xFF252836), width: 1.0),
+                  bottom: BorderSide(color: AppColors.border, width: 1.0),
                 ),
               ),
               child: TabBar(
-                labelColor: Colors.white,
-                unselectedLabelColor: const Color(0xFF64748B),
+                labelColor: AppColors.primary,
+                unselectedLabelColor: AppColors.muted,
                 labelStyle: const TextStyle(
                     fontSize: 14.0, fontWeight: FontWeight.bold),
                 unselectedLabelStyle: const TextStyle(fontSize: 14.0),
-                indicatorColor: const Color(0xFF4ADE80),
+                indicatorColor: AppColors.primary,
                 indicatorWeight: 2.0,
                 tabs: [
                   Tab(
@@ -263,14 +264,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 6.0, vertical: 2.0),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF4ADE80),
-                              borderRadius: BorderRadius.circular(10.0),
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(6.0),
                             ),
                             child: Text('${_unread.length}',
                               style: const TextStyle(
                                 fontSize: 11.0,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0B0D12),
+                                color: AppColors.background,
                               ),
                             ),
                           ),
@@ -303,7 +304,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     if (items.isEmpty) {
       return const Center(
         child: Text('Nothing here',
-          style: TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
+          style: TextStyle(color: AppColors.muted, fontSize: 14.0),
         ),
       );
     }
@@ -330,7 +331,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
         style: const TextStyle(
           fontSize: 11.0,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF64748B),
+          color: AppColors.muted,
           letterSpacing: 0.8,
         ),
       ),
@@ -342,20 +343,20 @@ class _NotificationsPageState extends State<NotificationsPage> {
     // Icon and color are based on the notification type
     final isTaskDue  = n.type == 'task_due';
     final iconData   = isTaskDue ? Icons.assignment_outlined : Icons.event_outlined;
-    final iconColor  = isTaskDue ? const Color(0xFFF59E0B) : const Color(0xFF4ADE80);
+    final iconColor  = isTaskDue ? AppColors.warning : AppColors.primary;
     final isTappable = n.linkedTask != null || n.linkedClientName != null;
     final tapHint    = n.linkedTask != null ? 'Tap to view task' : 'Tap to view contact';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF13161E),
-        borderRadius: BorderRadius.circular(10.0),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(6.0),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(10.0),
+          borderRadius: BorderRadius.circular(6.0),
           // Only tappable if there's a linked task to navigate to
           onTap: isTappable ? () => _openNotification(n) : null,
           child: Padding(
@@ -397,7 +398,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                           Text(_timeLabel(n.timestamp),
                             style: const TextStyle(
                               fontSize: 11.0,
-                              color: Color(0xFF64748B),
+                              color: AppColors.muted,
                             ),
                           ),
                         ],
@@ -406,7 +407,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       Text(n.body,
                         style: const TextStyle(
                           fontSize: 13.0,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.textSecondary,
                           height: 1.4,
                         ),
                       ),
@@ -415,7 +416,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                         Text(tapHint,
                           style: const TextStyle(
                             fontSize: 11.0,
-                            color: Color(0xFF4ADE80),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -430,7 +431,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     width: 8.0,
                     height: 8.0,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF4ADE80),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                   ),

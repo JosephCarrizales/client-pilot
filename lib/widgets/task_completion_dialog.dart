@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 // Shared completion dialog used by both the task card (tasks_page) and
 // the task detail page. onComplete fires when the user confirms — the caller
@@ -16,8 +17,8 @@ Future<void> showTaskCompletionDialog({
   return showDialog(
     context: context,
     builder: (ctx) => Dialog(
-      backgroundColor: const Color(0xFF13161E),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+      backgroundColor: AppColors.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       child: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
@@ -30,7 +31,7 @@ Future<void> showTaskCompletionDialog({
             const SizedBox(height: 8.0),
             Text(
               'Would you like to add a $taskType activity to $clientName\'s timeline?',
-              style: const TextStyle(fontSize: 13.0, color: Color(0xFF64748B)),
+              style: const TextStyle(fontSize: 13.0, color: AppColors.muted),
             ),
             const SizedBox(height: 24.0),
 
@@ -43,10 +44,10 @@ Future<void> showTaskCompletionDialog({
                   onComplete();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF4ADE80),
-                  foregroundColor: const Color(0xFF0B0D12),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.background,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
                 ),
                 child: Text('Add a $taskType Activity and mark as complete'),
@@ -63,10 +64,10 @@ Future<void> showTaskCompletionDialog({
                   onComplete();
                 },
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF4ADE80),
-                  side: const BorderSide(color: Color(0xFF4ADE80)),
+                  foregroundColor: AppColors.primary,
+                  side: const BorderSide(color: AppColors.primary),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
                 ),
                 child: const Text('Mark as complete only'),
@@ -79,7 +80,7 @@ Future<void> showTaskCompletionDialog({
               child: TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFF64748B),
+                  foregroundColor: AppColors.muted,
                 ),
                 child: const Text('Cancel'),
               ),

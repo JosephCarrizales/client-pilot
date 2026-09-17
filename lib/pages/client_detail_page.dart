@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 // ClientDetailPage receives a Map<String, String> of client data.
 // Any field that is absent from the map simply won't render — no crashes.
@@ -10,10 +11,10 @@ class ClientDetailPage extends StatelessWidget {
   // Derives color from payment status string — used in avatar, pill, and section accents.
   Color _statusColor(String? status) {
     switch (status) {
-      case 'Paid':    return const Color(0xFF4ADE80);
-      case 'Pending': return const Color(0xFFF59E0B);
-      case 'Overdue': return const Color(0xFFF87171);
-      default:        return const Color(0xFF64748B);
+      case 'Paid':    return AppColors.success;
+      case 'Pending': return AppColors.warning;
+      case 'Overdue': return AppColors.danger;
+      default:        return AppColors.muted;
     }
   }
 
@@ -33,7 +34,7 @@ class ClientDetailPage extends StatelessWidget {
         style: const TextStyle(
           fontSize: 11.0,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF64748B),
+          color: AppColors.muted,
           letterSpacing: 0.8,
         ),
       ),
@@ -54,7 +55,7 @@ class ClientDetailPage extends StatelessWidget {
             child: Text(label,
               style: const TextStyle(
                 fontSize: 13.0,
-                color: Color(0xFF64748B),
+                color: AppColors.muted,
               ),
             ),
           ),
@@ -82,8 +83,8 @@ class ClientDetailPage extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12.0),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF13161E),
-        borderRadius: BorderRadius.circular(10.0),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(6.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +97,7 @@ class ClientDetailPage extends StatelessWidget {
               children: [
                 entry.value,
                 if (!isLast)
-                  const Divider(color: Color(0xFF252836), thickness: 1.0, height: 1.0),
+                  const Divider(color: AppColors.border, thickness: 1.0, height: 1.0),
               ],
             );
           }),
@@ -112,9 +113,9 @@ class ClientDetailPage extends StatelessWidget {
     final name = client['name'] ?? 'Unknown Client';
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0D12),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B0D12),
+        backgroundColor: AppColors.background,
         // leading replaces the default back button with a styled circular icon
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 18.0),
@@ -186,8 +187,8 @@ class ClientDetailPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -228,8 +229,8 @@ class ClientDetailPage extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 12.0),
                 padding: const EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF13161E),
-                  borderRadius: BorderRadius.circular(10.0),
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(6.0),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,7 +239,7 @@ class ClientDetailPage extends StatelessWidget {
                     Text(client['notes']!,
                       style: const TextStyle(
                         fontSize: 13.0,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.textSecondary,
                         height: 1.5, // line-height for readability on multi-line notes
                       ),
                     ),
@@ -261,16 +262,16 @@ class ClientDetailPage extends StatelessWidget {
           width: 48.0,
           height: 48.0,
           decoration: BoxDecoration(
-            color: const Color(0xFF4ADE80).withValues(alpha: 0.12),
+            color: AppColors.primary.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: const Color(0xFF4ADE80), size: 22.0),
+          child: Icon(icon, color: AppColors.primary, size: 22.0),
         ),
         const SizedBox(height: 6.0),
         Text(label,
           style: const TextStyle(
             fontSize: 12.0,
-            color: Color(0xFF64748B),
+            color: AppColors.muted,
           ),
         ),
       ],
@@ -282,7 +283,7 @@ class ClientDetailPage extends StatelessWidget {
     return Container(
       width: 1.0,
       height: 40.0,
-      color: const Color(0xFF252836),
+      color: AppColors.border,
     );
   }
 }

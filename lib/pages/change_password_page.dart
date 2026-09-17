@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 // Full-page form for changing the user's password.
 // Has its own Scaffold because it's pushed on top of the nav stack,
@@ -46,7 +47,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Password updated successfully'),
-        backgroundColor: Color(0xFF4ADE80),
+        backgroundColor: AppColors.primary,
       ),
     );
     Navigator.pop(context);
@@ -143,7 +144,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         suffixIcon: IconButton(
           icon: Icon(
             obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-            color: const Color(0xFF64748B),
+            color: AppColors.muted,
             size: 20.0,
           ),
           onPressed: onToggle,

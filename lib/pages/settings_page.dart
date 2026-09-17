@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/landing_page.dart';
 import 'package:client_pilot/pages/change_password_page.dart';
 
@@ -25,8 +26,8 @@ class _SettingsPageState extends State<SettingsPage> {
     showDialog(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: const Color(0xFF13161E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+        backgroundColor: AppColors.card,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
@@ -39,7 +40,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 8.0),
               const Text('You will be returned to the login screen.',
-                style: TextStyle(fontSize: 13.0, color: Color(0xFF64748B)),
+                style: TextStyle(fontSize: 13.0, color: AppColors.muted),
               ),
               const SizedBox(height: 24.0),
 
@@ -58,10 +59,10 @@ class _SettingsPageState extends State<SettingsPage> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF87171),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.danger,
+                    foregroundColor: AppColors.onPrimary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.0),
+                      borderRadius: BorderRadius.circular(6.0),
                     ),
                   ),
                   child: const Text('Log Out'),
@@ -75,7 +76,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF64748B),
+                    foregroundColor: AppColors.muted,
                   ),
                   child: const Text('Cancel'),
                 ),
@@ -132,8 +133,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     _buildNavRow(
                       icon: Icons.logout,
                       label: 'Log Out',
-                      iconColor: const Color(0xFFF87171),
-                      labelColor: const Color(0xFFF87171),
+                      iconColor: AppColors.danger,
+                      labelColor: AppColors.danger,
                       onTap: _confirmLogOut,
                     ),
                   ]),
@@ -181,7 +182,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       label: 'About',
                       // Version number shows on the right before the chevron
                       trailing: const Text('v1.0.0',
-                        style: TextStyle(fontSize: 13.0, color: Color(0xFF64748B)),
+                        style: TextStyle(fontSize: 13.0, color: AppColors.muted),
                       ),
                       onTap: () {},
                     ),
@@ -215,7 +216,7 @@ class _SettingsPageState extends State<SettingsPage> {
         style: const TextStyle(
           fontSize: 11.0,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF64748B),
+          color: AppColors.muted,
           letterSpacing: 0.8,
         ),
       ),
@@ -226,8 +227,8 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _buildSection(List<Widget> rows) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF13161E),
-        borderRadius: BorderRadius.circular(10.0),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(6.0),
       ),
       child: Column(children: rows),
     );
@@ -238,7 +239,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return const Divider(
       height: 1.0,
       thickness: 1.0,
-      color: Color(0xFF252836),
+      color: AppColors.border,
       indent: 16.0,
     );
   }
@@ -255,7 +256,7 @@ class _SettingsPageState extends State<SettingsPage> {
             width: 44.0,
             height: 44.0,
             decoration: const BoxDecoration(
-              color: Color(0xFF1A1E2A),
+              color: AppColors.cardAlt,
               shape: BoxShape.circle,
             ),
             child: const Center(
@@ -263,7 +264,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 style: TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF4ADE80),
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -277,7 +278,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               SizedBox(height: 2.0),
               Text('josephcarrizales13@gmail.com',
-                style: TextStyle(fontSize: 12.0, color: Color(0xFF64748B)),
+                style: TextStyle(fontSize: 12.0, color: AppColors.muted),
               ),
             ],
           ),
@@ -294,13 +295,13 @@ class _SettingsPageState extends State<SettingsPage> {
     required String label,
     required VoidCallback onTap,
     Widget? trailing,
-    Color iconColor  = const Color(0xFF64748B),
-    Color labelColor = Colors.white,
+    Color iconColor  = AppColors.muted,
+    Color labelColor = AppColors.text,
   }) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(6.0),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
@@ -343,14 +344,14 @@ class _SettingsPageState extends State<SettingsPage> {
         children: [
           Icon(icon, size: 20.0,
             // Greyed out further when the parent toggle is off
-            color: active ? const Color(0xFF64748B) : const Color(0xFF3A3F4E),
+            color: active ? AppColors.muted : AppColors.disabled,
           ),
           const SizedBox(width: 12.0),
           Expanded(
             child: Text(label,
               style: TextStyle(
                 fontSize: 14.0,
-                color: active ? Colors.white : const Color(0xFF3A3F4E),
+                color: active ? AppColors.text : AppColors.disabled,
               ),
             ),
           ),
@@ -358,8 +359,8 @@ class _SettingsPageState extends State<SettingsPage> {
             value: value,
             onChanged: onChanged,
             // Green when active, dim surface color when off
-            activeThumbColor: const Color(0xFF4ADE80),
-            inactiveTrackColor: const Color(0xFF1A1E2A),
+            activeThumbColor: AppColors.primary,
+            inactiveTrackColor: AppColors.cardAlt,
           ),
         ],
       ),

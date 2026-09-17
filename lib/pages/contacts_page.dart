@@ -2,6 +2,7 @@ import 'package:client_pilot/widgets/add_contact_form.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 import 'package:client_pilot/data/app_data.dart';
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 
 class ContactsPage extends StatefulWidget {
@@ -64,7 +65,7 @@ class _ContactsPageState extends State<ContactsPage> {
                 Text('${clients.length} total',           //TO DO: MAKE DYNAMIC
                   style: TextStyle(
                     fontSize: 12.0,
-                    color: Color(0xFF64748B),
+                    color: AppColors.muted,
                   ),
                 ),
               ],
@@ -78,10 +79,10 @@ class _ContactsPageState extends State<ContactsPage> {
                 child: Container(
                   height: 45.0,
                   decoration: BoxDecoration(
-                    color: Color(0xFF13161E),
-                   // borderRadius: BorderRadius.circular(10.0),
+                    color: AppColors.card,
+                   // borderRadius: BorderRadius.circular(6.0),
                     border: Border.all(
-                      color: Color(0xFF252836),
+                      color: AppColors.border,
                       width: 1.0,
                     ),
                   ),
@@ -94,12 +95,12 @@ class _ContactsPageState extends State<ContactsPage> {
                     decoration: InputDecoration(
                       hintText: 'Search clients...',
                       hintStyle: TextStyle(
-                        color: Color(0xFF64748B),
+                        color: AppColors.muted,
                         fontSize: 14.0,
                       ),
                       prefixIcon: Icon(
                         Icons.search,
-                        color: Color(0xFF64748B),
+                        color: AppColors.muted,
                       ),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 12.0),
@@ -128,12 +129,12 @@ class _ContactsPageState extends State<ContactsPage> {
                   height: 45.0,
                   width: 45.0,
                   decoration: BoxDecoration(
-                    color: Color(0xFF4ADE80),
-                    borderRadius: BorderRadius.circular(10.0),
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
                   child: Icon(
                     Icons.add,
-                    color: Color(0xFF0B0D12),
+                    color: AppColors.background,
                   ),
                 ),
               ),
@@ -151,13 +152,13 @@ class _ContactsPageState extends State<ContactsPage> {
                 return Container(
                   margin: EdgeInsets.only(bottom: 10.0),
                   decoration: BoxDecoration(
-                    color: Color(0xFF13161E),
-                    borderRadius: BorderRadius.circular(10.0),
+                    color: AppColors.card,
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(10.0),
+                      borderRadius: BorderRadius.circular(6.0),
                       onTap: () {
                         Navigator.push(
                           context,
@@ -172,20 +173,20 @@ class _ContactsPageState extends State<ContactsPage> {
                           children: [
                             CircleAvatar(
                               backgroundColor: client['status'] == 'Paid'
-                                ? Color(0xFF4ADE80).withValues(alpha: 0.12)
+                                ? AppColors.success.withValues(alpha: 0.12)
                                 : client['status'] == 'Pending'
-                                  ? Color(0xFFF59E0B).withValues(alpha: 0.12)
-                                  : Color(0xFFF87171).withValues(alpha: 0.12),
+                                  ? AppColors.warning.withValues(alpha: 0.12)
+                                  : AppColors.danger.withValues(alpha: 0.12),
                               child: Text(
                                 _getInitials(client['name']!),
                                 style: TextStyle(
                                   fontSize: 12.0,
                                   fontWeight: FontWeight.bold,
                                   color: client['status'] == 'Paid'
-                                    ? Color(0xFF4ADE80)
+                                    ? AppColors.success
                                     : client['status'] == 'Pending'
-                                      ? Color(0xFFF59E0B)
-                                      : Color(0xFFF87171),
+                                      ? AppColors.warning
+                                      : AppColors.danger,
                                 ),
                               ),
                             ),
@@ -202,13 +203,13 @@ class _ContactsPageState extends State<ContactsPage> {
                                 Text(client['service']!,
                                   style: TextStyle(
                                     fontSize: 12.0,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.muted,
                                   ),
                                 ),
                                 Text(client['schedule']!,
                                   style: TextStyle(
                                     fontSize: 11.0,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.muted,
                                   ),
                                 ),
                               ],
@@ -228,10 +229,10 @@ class _ContactsPageState extends State<ContactsPage> {
                                   padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.0),
                                   decoration: BoxDecoration(
                                     color: client['status'] == 'Paid'
-                                      ? Color(0xFF4ADE80).withValues(alpha: 0.12)
+                                      ? AppColors.success.withValues(alpha: 0.12)
                                       : client['status'] == 'Pending'
-                                        ? Color(0xFFF59E0B).withValues(alpha: 0.12)
-                                        : Color(0xFFF87171).withValues(alpha: 0.12),
+                                        ? AppColors.warning.withValues(alpha: 0.12)
+                                        : AppColors.danger.withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(20.0),
                                   ),
                                   child: Text(client['status']!,
@@ -239,10 +240,10 @@ class _ContactsPageState extends State<ContactsPage> {
                                       fontSize: 11.0,
                                       fontWeight: FontWeight.bold,
                                       color: client['status'] == 'Paid'
-                                        ? Color(0xFF4ADE80)
+                                        ? AppColors.success
                                         : client['status'] == 'Pending'
-                                          ? Color(0xFFF59E0B)
-                                          : Color(0xFFF87171),
+                                          ? AppColors.warning
+                                          : AppColors.danger,
                                     ),
                                   ),
                                 ),

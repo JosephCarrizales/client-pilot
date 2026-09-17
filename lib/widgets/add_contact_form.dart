@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 import 'package:flutter/services.dart';
 
 class AddContactForm extends StatefulWidget {
@@ -110,9 +111,9 @@ class _AddContactFormState extends State<AddContactForm> {
       builder: (context, child) => Theme(
         data: ThemeData.dark().copyWith(
           colorScheme: const ColorScheme.dark(
-            primary:   Color(0xFF4ADE80),
-            onPrimary: Color(0xFF0B0D12),
-            surface:   Color(0xFF13161E),
+            primary:   AppColors.primary,
+            onPrimary: AppColors.background,
+            surface:   AppColors.card,
           ),
         ),
         child: child!,
@@ -172,7 +173,7 @@ class _AddContactFormState extends State<AddContactForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please fill in all required fields'),
-          backgroundColor: Color(0xFFF87171),
+          backgroundColor: AppColors.danger,
         ),
       );
       return;
@@ -195,12 +196,12 @@ class _AddContactFormState extends State<AddContactForm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0D12),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B0D12),
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.white),
+          icon: const Icon(Icons.close, color: AppColors.text),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text('New Contact',
@@ -211,7 +212,7 @@ class _AddContactFormState extends State<AddContactForm> {
             onPressed: _saveContact,
             child: const Text('Save',
               style: TextStyle(
-                color: Color(0xFF4ADE80),
+                color: AppColors.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 16.0,
               ),
@@ -248,8 +249,8 @@ class _AddContactFormState extends State<AddContactForm> {
         _buildSectionHeader('Basic Information'),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF13161E),
-            borderRadius: BorderRadius.circular(10.0),
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(6.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,8 +290,8 @@ class _AddContactFormState extends State<AddContactForm> {
         prefixIcon: Icon(
           Icons.person_outline,
           color: _nameTouched && !_isNameValid
-              ? const Color(0xFFF87171)
-              : const Color(0xFF64748B),
+              ? AppColors.danger
+              : AppColors.muted,
           size: 20.0,
         ),
         border: InputBorder.none,
@@ -310,13 +311,13 @@ class _AddContactFormState extends State<AddContactForm> {
         prefixIcon: Icon(
           Icons.phone_outlined,
           color: _phoneTouched && !_isPhoneComplete
-              ? const Color(0xFFF87171)
-              : const Color(0xFF64748B),
+              ? AppColors.danger
+              : AppColors.muted,
           size: 20.0,
         ),
         hintText: '(123) 456-7890',
         hintStyle: TextStyle(
-          color: const Color(0xFF64748B).withValues(alpha: 0.5),
+          color: AppColors.muted.withValues(alpha: 0.5),
           fontSize: 14.0,
         ),
         border: InputBorder.none,
@@ -330,11 +331,11 @@ class _AddContactFormState extends State<AddContactForm> {
     return RichText(
       text: TextSpan(
         text: text,
-        style: const TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
+        style: const TextStyle(color: AppColors.muted, fontSize: 14.0),
         children: const [
           TextSpan(
             text: ' *',
-            style: TextStyle(color: Color(0xFFF87171), fontSize: 14.0),
+            style: TextStyle(color: AppColors.danger, fontSize: 14.0),
           ),
         ],
       ),
@@ -345,7 +346,7 @@ class _AddContactFormState extends State<AddContactForm> {
     return Padding(
       padding: const EdgeInsets.only(left: 52.0, bottom: 8.0),
       child: Text(message,
-        style: const TextStyle(color: Color(0xFFF87171), fontSize: 11.0),
+        style: const TextStyle(color: AppColors.danger, fontSize: 11.0),
       ),
     );
   }
@@ -359,8 +360,8 @@ class _AddContactFormState extends State<AddContactForm> {
         // Selected tags + search field live in the same surface container.
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF13161E),
-            borderRadius: BorderRadius.circular(10.0),
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(6.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,8 +383,8 @@ class _AddContactFormState extends State<AddContactForm> {
                   labelText: _selectedServices.isEmpty
                       ? 'Search or add services...'
                       : 'Add another service...',
-                  labelStyle: const TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
-                  prefixIcon: const Icon(Icons.search, color: Color(0xFF64748B), size: 20.0),
+                  labelStyle: const TextStyle(color: AppColors.muted, fontSize: 14.0),
+                  prefixIcon: const Icon(Icons.search, color: AppColors.muted, size: 20.0),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                 ),
@@ -401,7 +402,7 @@ class _AddContactFormState extends State<AddContactForm> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF4ADE80).withValues(alpha: 0.12),
+        color: AppColors.primary.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20.0),
       ),
       child: Row(
@@ -409,7 +410,7 @@ class _AddContactFormState extends State<AddContactForm> {
         children: [
           Text(service,
             style: const TextStyle(
-              color: Color(0xFF4ADE80),
+              color: AppColors.primary,
               fontSize: 12.0,
               fontWeight: FontWeight.bold,
             ),
@@ -417,7 +418,7 @@ class _AddContactFormState extends State<AddContactForm> {
           const SizedBox(width: 4.0),
           GestureDetector(
             onTap: () => _removeService(service),
-            child: const Icon(Icons.close, size: 14.0, color: Color(0xFF4ADE80)),
+            child: const Icon(Icons.close, size: 14.0, color: AppColors.primary),
           ),
         ],
       ),
@@ -434,9 +435,9 @@ class _AddContactFormState extends State<AddContactForm> {
     return Container(
       margin: const EdgeInsets.only(top: 4.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1E2A),
-        borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(color: const Color(0xFF252836)),
+        color: AppColors.cardAlt,
+        borderRadius: BorderRadius.circular(6.0),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
@@ -458,8 +459,8 @@ class _AddContactFormState extends State<AddContactForm> {
             _buildDropdownRow(
               label: 'Add "$query" as new service',
               icon: Icons.add_circle_outline,
-              iconColor: const Color(0xFF4ADE80),
-              textColor: const Color(0xFF4ADE80),
+              iconColor: AppColors.primary,
+              textColor: AppColors.primary,
               onTap: _addTypedService,
             ),
           ],
@@ -478,17 +479,17 @@ class _AddContactFormState extends State<AddContactForm> {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(6.0),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Row(
             children: [
-              Icon(icon, size: 18.0, color: iconColor ?? const Color(0xFF64748B)),
+              Icon(icon, size: 18.0, color: iconColor ?? AppColors.muted),
               const SizedBox(width: 12.0),
               Expanded(
                 child: Text(label,
-                  style: TextStyle(fontSize: 14.0, color: textColor ?? Colors.white),
+                  style: TextStyle(fontSize: 14.0, color: textColor ?? AppColors.text),
                 ),
               ),
             ],
@@ -506,8 +507,8 @@ class _AddContactFormState extends State<AddContactForm> {
         _buildSectionHeader('Schedule & Price'),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF13161E),
-            borderRadius: BorderRadius.circular(10.0),
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(6.0),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -518,7 +519,7 @@ class _AddContactFormState extends State<AddContactForm> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Frequency',
-                      style: TextStyle(color: Color(0xFF64748B), fontSize: 12.0),
+                      style: TextStyle(color: AppColors.muted, fontSize: 12.0),
                     ),
                     const SizedBox(height: 10.0),
                     Wrap(
@@ -563,19 +564,19 @@ class _AddContactFormState extends State<AddContactForm> {
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 7.0),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF4ADE80).withValues(alpha: 0.2)
-              : const Color(0xFF252836),
+              ? AppColors.primary.withValues(alpha: 0.2)
+              : AppColors.border,
           borderRadius: BorderRadius.circular(20.0),
           // border only appears when selected to signal the active state
           border: Border.all(
-            color: isSelected ? const Color(0xFF4ADE80) : Colors.transparent,
+            color: isSelected ? AppColors.primary : Colors.transparent,
           ),
         ),
         child: Text(label,
           style: TextStyle(
             fontSize: 13.0,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            color: isSelected ? const Color(0xFF4ADE80) : const Color(0xFF94A3B8),
+            color: isSelected ? AppColors.primary : AppColors.textSecondary,
           ),
         ),
       ),
@@ -589,22 +590,22 @@ class _AddContactFormState extends State<AddContactForm> {
       decoration: InputDecoration(
         hintText: 'e.g. Every 3 weeks, Twice a month...',
         hintStyle: TextStyle(
-          color: const Color(0xFF64748B).withValues(alpha: 0.7),
+          color: AppColors.muted.withValues(alpha: 0.7),
           fontSize: 13.0,
         ),
         filled: true,
-        fillColor: const Color(0xFF0B0D12),
+        fillColor: AppColors.background,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: const BorderSide(color: Color(0xFF252836)),
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: const BorderSide(color: Color(0xFF252836)),
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: const BorderSide(color: Color(0xFF4ADE80)),
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
       ),
@@ -615,12 +616,12 @@ class _AddContactFormState extends State<AddContactForm> {
     return Row(
       children: [
         const Icon(Icons.event_available_outlined,
-          size: 16.0, color: Color(0xFF4ADE80)),
+          size: 16.0, color: AppColors.primary),
         const SizedBox(width: 6.0),
         Expanded(
           child: Text(_scheduleDisplayText,
             style: const TextStyle(
-              color: Color(0xFF4ADE80),
+              color: AppColors.primary,
               fontSize: 13.0,
               fontWeight: FontWeight.w500,
             ),
@@ -631,7 +632,7 @@ class _AddContactFormState extends State<AddContactForm> {
           onTap: _pickDate,
           child: Text(
             _startDate != null ? 'Change date' : 'Pick start date',
-            style: const TextStyle(color: Color(0xFF64748B), fontSize: 12.0),
+            style: const TextStyle(color: AppColors.muted, fontSize: 12.0),
           ),
         ),
       ],
@@ -646,8 +647,8 @@ class _AddContactFormState extends State<AddContactForm> {
         _buildSectionHeader('Notes'),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF13161E),
-            borderRadius: BorderRadius.circular(10.0),
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(6.0),
           ),
           child: _buildTextField(
             controller: _notesController,
@@ -668,9 +669,9 @@ class _AddContactFormState extends State<AddContactForm> {
       child: ElevatedButton(
         onPressed: _saveContact,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF4ADE80),
-          foregroundColor: const Color(0xFF0B0D12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.background,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
         ),
         child: const Text('Save Contact',
           style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
@@ -686,7 +687,7 @@ class _AddContactFormState extends State<AddContactForm> {
         style: const TextStyle(
           fontSize: 12.0,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF64748B),
+          color: AppColors.muted,
           letterSpacing: 0.8,
         ),
       ),
@@ -708,8 +709,8 @@ class _AddContactFormState extends State<AddContactForm> {
       inputFormatters: inputFormatters,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
-        prefixIcon: Icon(icon, color: const Color(0xFF64748B), size: 20.0),
+        labelStyle: const TextStyle(color: AppColors.muted, fontSize: 14.0),
+        prefixIcon: Icon(icon, color: AppColors.muted, size: 20.0),
         border: InputBorder.none,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
       ),
@@ -718,7 +719,7 @@ class _AddContactFormState extends State<AddContactForm> {
 
   Widget _buildDivider() {
     return const Divider(
-      color: Color(0xFF252836),
+      color: AppColors.border,
       thickness: 1.0,
       height: 1.0,
       indent: 16.0,

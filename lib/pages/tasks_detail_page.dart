@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 import 'package:client_pilot/pages/add_task.dart';
@@ -117,10 +118,10 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
   // both signal something needs immediate attention.
   Color _priorityColor(String? priority) {
     switch (priority) {
-      case 'Low':    return const Color(0xFF4ADE80);
+      case 'Low':    return AppColors.success;
       case 'High':
-      case 'Urgent': return const Color(0xFFF87171);
-      default:       return const Color(0xFFF59E0B); // Normal / anything else
+      case 'Urgent': return AppColors.danger;
+      default:       return AppColors.warning; // Normal / anything else
     }
   }
 
@@ -154,11 +155,12 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
 
   Color _dueDateColor(String? dueDate) {
     switch (dueDate) {
-      case 'Due Soon':    return const Color(0xFF4ADE80);
-      case 'Due Today': return const Color(0xFFF59E0B);
-      case 'Past Due': return const Color(0xFFF87171);
-      default:       return const Color(0xFF64748B
-      ); // Normal / anything else
+      // Green not navy — this is a status, and navy is reserved for buttons
+      // and tabs. Mixing them would make a "good" badge look like a link
+      case 'Due Soon':  return AppColors.success;
+      case 'Due Today': return AppColors.warning;
+      case 'Past Due':  return AppColors.danger;
+      default:          return AppColors.muted; // Normal / anything else
     }
   }
 
@@ -187,7 +189,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             style: TextStyle(
               fontSize: 11.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
+              color: AppColors.muted,
               letterSpacing: 0.8,
             ),
           ),
@@ -245,7 +247,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             style: TextStyle(
               fontSize: 11.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
+              color: AppColors.muted,
               letterSpacing: 0.8,
             ),
           ),
@@ -311,8 +313,8 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
     showDialog(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: const Color(0xFF13161E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+        backgroundColor: AppColors.card,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
@@ -338,9 +340,9 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
                   style: const TextStyle(
                     fontSize: 16.0,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF4ADE80),
+                    color: AppColors.primary,
                     decoration: TextDecoration.underline,
-                    decorationColor: Color(0xFF4ADE80),
+                    decorationColor: AppColors.primary,
                   ),
                 ),
               ),
@@ -351,7 +353,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
                 child: TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF64748B),
+                    foregroundColor: AppColors.muted,
                   ),
                   child: const Text('Cancel'),
                 ),
@@ -378,7 +380,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             style: TextStyle(
               fontSize: 11.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
+              color: AppColors.muted,
               letterSpacing: 0.8,
             ),
           ),
@@ -392,7 +394,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
               fontSize: 14.0,
               height: 1.6,
               // Muted color for the placeholder so it doesn't look like real content
-              color: hasDescription ? null : const Color(0xFF64748B),
+              color: hasDescription ? null : AppColors.muted,
             ),
           ),
         ],
@@ -418,7 +420,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             style: TextStyle(
               fontSize: 11.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
+              color: AppColors.muted,
               letterSpacing: 0.8,
             ),
           ),
@@ -427,7 +429,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             // Contact has no services on file — show a placeholder instead of
             // an empty gap that would look like a broken section.
             const Text('No tags added',
-              style: TextStyle(fontSize: 14.0, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 14.0, color: AppColors.muted),
             )
           else
             // Wrap is like a Row that knows how to wrap to the next line.
@@ -438,14 +440,14 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
               children: tags.map((tag) => Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF4ADE80).withValues(alpha: 0.12),
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20.0),
                 ),
                 child: Text(tag,
                   style: const TextStyle(
                     fontSize: 12.0,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF4ADE80),
+                    color: AppColors.primary,
                   ),
                 ),
               )).toList(),
@@ -467,7 +469,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
             style: TextStyle(
               fontSize: 11.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
+              color: AppColors.muted,
               letterSpacing: 0.8,
             ),
           ),
@@ -495,7 +497,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
                         fontSize: 14.0,
                         fontWeight: FontWeight.w600,
                         // Green signals this is tappable, consistent with other links in the app
-                        color: Color(0xFF4ADE80),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -512,12 +514,12 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
                   child: Container(
                     padding: const EdgeInsets.all(8.0),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF4ADE80).withValues(alpha: 0.12),
+                      color: AppColors.primary.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.phone_outlined,
-                      color: Color(0xFF4ADE80),
+                      color: AppColors.primary,
                       size: 18.0,
                     ),
                   ),
@@ -533,9 +535,9 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0D12),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B0D12),
+        backgroundColor: AppColors.background,
         elevation: 0,
         // 'leading' is the slot on the LEFT side of the AppBar.
         // Flutter would put a default back arrow here, but we override it
@@ -564,7 +566,7 @@ class _TasksDetailPageState extends State<TasksDetailPage> {
           // it against our constants to know which option was picked.
           PopupMenuButton<String>(
             onSelected: _onMenuSelected,
-            color: const Color(0xFF1A1E2A),
+            color: AppColors.cardAlt,
             icon: const Icon(Icons.more_vert),
             // itemBuilder runs when the menu opens, not when the page loads.
             // It returns the list of options to display.

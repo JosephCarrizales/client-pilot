@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 
 class HomeDashboardPage extends StatefulWidget {
@@ -39,7 +40,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: BorderRadius.circular(6.0),
         onTap: () {
           Navigator.push(
             context,
@@ -54,20 +55,20 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
             children: [
               CircleAvatar(
                 backgroundColor: payment['status'] == 'Paid'
-                  ? Color(0xFF4ADE80).withValues(alpha: 0.12)
+                  ? AppColors.success.withValues(alpha: 0.12)
                   : payment['status'] == 'Pending'
-                    ? Color(0xFFF59E0B).withValues(alpha: 0.12)
-                    : Color(0xFFF87171).withValues(alpha: 0.12),
+                    ? AppColors.warning.withValues(alpha: 0.12)
+                    : AppColors.danger.withValues(alpha: 0.12),
                 child: Text(
                   getInitials(payment['name']!),
                   style: TextStyle(
                     fontSize: 12.0,
                     fontWeight: FontWeight.bold,
                     color: payment['status'] == 'Paid'
-                      ? Color(0xFF4ADE80)
+                      ? AppColors.success
                       : payment['status'] == 'Pending'
-                        ? Color(0xFFF59E0B)
-                        : Color(0xFFF87171),
+                        ? AppColors.warning
+                        : AppColors.danger,
                   ),
                 ),
               ),
@@ -84,7 +85,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                   Text(payment['service']!,
                     style: TextStyle(
                       fontSize: 12.0,
-                      color: Color(0xFF64748B),
+                      color: AppColors.muted,
                     ),
                   ),
                 ],
@@ -95,10 +96,10 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                   fontSize: 14.0,
                   fontWeight: FontWeight.bold,
                   color: payment['status'] == 'Paid'
-                    ? Color(0xFF4ADE80)
+                    ? AppColors.success
                     : payment['status'] == 'Pending'
-                      ? Color(0xFFF59E0B)
-                      : Color(0xFFF87171),
+                      ? AppColors.warning
+                      : AppColors.danger,
                 ),
               ),
             ],
@@ -145,13 +146,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                           height: 85,
                           decoration: 
                             BoxDecoration(
-                              color: Color(0xFF4ADE80).withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(10.0),
+                              color: AppColors.primary.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6.0),
                               boxShadow: const [
                                 BoxShadow(
-                                  color: Colors.black38,
-                                  blurRadius: 10.0,
-                                  offset: Offset(5.0, 5.0)
+                                  color: AppColors.shadow,
+                                  blurRadius: 8.0,
+                                  offset: Offset(0, 2)
                                 )
                               ]
                             ),
@@ -162,21 +163,21 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                     children: [
                                       Text('Due Today',
                                       style: TextStyle(
-                                        color: Color(0xFF4ADE80),
+                                        color: AppColors.primary,
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.bold,
                                       ),
                                       ),
                                       Spacer(),
                                       Icon(Icons.task_outlined,
-                                        color: Color(0xFF4ADE80),
+                                        color: AppColors.primary,
                                       ),
                                     ],
                                   ),
                                   Spacer(),
                                   Text('0',
                                     style: TextStyle(
-                                      color: Color(0xFF4ADE80),
+                                      color: AppColors.primary,
                                       fontSize: 30.0,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -200,13 +201,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                           height: 85,
                           decoration: 
                             BoxDecoration(
-                              color: Color(0xFFF59E0B).withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(10.0),
+                              color: AppColors.warning.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6.0),
                               boxShadow: const [
                                 BoxShadow(
-                                  color: Colors.black38,
-                                  blurRadius: 10.0,
-                                  offset: Offset(5.0, 5.0)
+                                  color: AppColors.shadow,
+                                  blurRadius: 8.0,
+                                  offset: Offset(0, 2)
                                 ),
                               ],
                             ),
@@ -216,21 +217,21 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                     children: [
                                       Text('Due Soon',
                                       style: TextStyle(
-                                        color: Color(0xFFF59E0B),
+                                        color: AppColors.warning,
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.bold,
                                       ),
                                       ),
                                       Spacer(),
                                       Icon(Icons.hourglass_top_outlined,
-                                        color: Color(0xFFF59E0B),
+                                        color: AppColors.warning,
                                       ),
                                     ],
                                   ),
                                   Spacer(),
                                   Text('1',
                                     style: TextStyle(
-                                      color: Color(0xFFF59E0B),
+                                      color: AppColors.warning,
                                       fontSize: 30.0,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -254,13 +255,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         height: 85,
                         decoration: 
                           BoxDecoration(
-                            color: Color(0xFFF87171).withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(10.0),
+                            color: AppColors.danger.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(6.0),
                             boxShadow: const [
                               BoxShadow(
-                                color: Colors.black38,
-                                blurRadius: 10.0,
-                                offset: Offset(5.0, 5.0)
+                                color: AppColors.shadow,
+                                blurRadius: 8.0,
+                                offset: Offset(0, 2)
                               )
                             ]
                           ),
@@ -270,21 +271,21 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                     children: [
                                       Text('Past Due',
                                       style: TextStyle(
-                                        color: Color(0xFFF87171),
+                                        color: AppColors.danger,
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.bold,
                                       ),
                                       ),
                                       Spacer(),
                                       Icon(Icons.warning_amber,
-                                        color: Color(0xFFF87171),
+                                        color: AppColors.danger,
                                       ),
                                     ],
                                   ),
                                   Spacer(),
                                   Text('2',
                                     style: TextStyle(
-                                      color: Color(0xFFF87171),
+                                      color: AppColors.danger,
                                       fontSize: 30.0,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -312,13 +313,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         padding: EdgeInsets.all(10.0),
                         height: 95,
                         decoration: BoxDecoration(
-                          color: Color(0xFF13161E),
-                          borderRadius: BorderRadius.circular(10.0),
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(6.0),
                           boxShadow: const [
                             BoxShadow(
-                              color: Colors.black,
-                              blurRadius: 10.0,
-                              offset: Offset(5.0, 5.0)
+                              color: AppColors.shadow,
+                              blurRadius: 8.0,
+                              offset: Offset(0, 2)
                             ),
                           ],
                         ),
@@ -334,14 +335,16 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                             //SizedBox(height: 1.0),
                             Text('Revenue This Month',
                               style: TextStyle(
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                                 fontSize: 12.0,
                               ),
                             ),
+                            // Green because revenue going up is good news.
+                            // Navy is reserved for buttons and links
                             Text('^ +12%',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFF4ADE80),
+                                color: AppColors.success,
                               ),
                             ),
                           ],
@@ -354,13 +357,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         padding: EdgeInsets.all(10.0),
                         height: 95,
                         decoration: BoxDecoration(
-                          color: Color(0xFF13161E),
-                          borderRadius: BorderRadius.circular(10.0),
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(6.0),
                           boxShadow: const [
                             BoxShadow(
-                              color: Colors.black,
-                              blurRadius: 10.0,
-                              offset: Offset(5.0, 5.0)
+                              color: AppColors.shadow,
+                              blurRadius: 8.0,
+                              offset: Offset(0, 2)
                             ),
                           ],
                         ),
@@ -376,14 +379,14 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                             //SizedBox(height: 8.0),
                             Text('Active Clients',
                               style: TextStyle(
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                                 fontSize: 12.0,
                               ),
                             ),
                             Text('^ 3 new',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFF4ADE80),
+                                color: AppColors.primary,
                               ),
                             ),
                           ],
@@ -401,13 +404,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         padding: EdgeInsets.all(10.0),
                         height: 95,
                         decoration: BoxDecoration(
-                          color: Color(0xFF13161E),
-                          borderRadius: BorderRadius.circular(10.0),
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(6.0),
                           boxShadow: const [
                             BoxShadow(
-                              color: Colors.black,
-                              blurRadius: 10.0,
-                              offset: Offset(5.0, 5.0)
+                              color: AppColors.shadow,
+                              blurRadius: 8.0,
+                              offset: Offset(0, 2)
                             ),
                           ],
                         ),
@@ -423,14 +426,14 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                             //SizedBox(height: 8.0),
                             Text('Jobs Today',
                               style: TextStyle(
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                                 fontSize: 12.0,
                               ),
                             ),
                             Text('^ 3 jobs completed',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFF4ADE80),
+                                color: AppColors.success,
                               ),
                             ),
                           ],
@@ -443,13 +446,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         padding: EdgeInsets.all(10.0),
                         height: 95,
                         decoration: BoxDecoration(
-                          color: Color(0xFF13161E),
-                          borderRadius: BorderRadius.circular(10.0),
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(6.0),
                           boxShadow: const [
                             BoxShadow(
-                              color: Colors.black,
-                              blurRadius: 10.0,
-                              offset: Offset(5.0, 5.0)
+                              color: AppColors.shadow,
+                              blurRadius: 8.0,
+                              offset: Offset(0, 2)
                             ),
                           ],
                         ),
@@ -460,20 +463,20 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               style: TextStyle(
                                 fontSize: 28.0,
                                 fontWeight: FontWeight.bold,
-                                //color: Color(0xFFF87171),
+                                //color: AppColors.danger,
                               ),
                             ),
                             //SizedBox(height: 8.0),
                             Text('Overdue Payments',
                               style: TextStyle(
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                                 fontSize: 12.0,
                               ),
                             ),
                             Text('^ 4 clients pending',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFFF87171),
+                                color: AppColors.danger,
                               ),
                             ),
                           ],
@@ -490,8 +493,8 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
             Container(
               margin: EdgeInsets.symmetric(vertical: 10.0),
               decoration: BoxDecoration(
-                color: Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
               ),
               child: Column(
                 children: [
@@ -511,7 +514,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                             Text('7 jobs • 4 remaining',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                               ),
                             ),
                           ],
@@ -520,7 +523,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         Text('View All',
                           style: TextStyle(
                             fontSize: 12.0,
-                            color: Color(0xFF4ADE80),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -528,7 +531,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                   ),
 
                   Divider(
-                    color: Color(0xFF252836),
+                    color: AppColors.border,
                     thickness: 1.0,
                     height: 1.0,
                   ),
@@ -555,7 +558,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               Material(
                                 color: Colors.transparent,
                                 child: InkWell(
-                                  borderRadius: BorderRadius.circular(10.0),
+                                  borderRadius: BorderRadius.circular(6.0),
                                   onTap: () {
                                     Navigator.push(
                                       context,
@@ -577,13 +580,13 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                                 style: TextStyle(
                                                   fontSize: 12.0,
                                                   fontWeight: FontWeight.w500,
-                                                  color: Color(0xFF94A3B8),
+                                                  color: AppColors.textSecondary,
                                                 ),
                                               ),
                                               Text(job['time']!.split(' ')[1], // gets 'AM' from '8:00 AM'
                                                 style: TextStyle(
                                                   fontSize: 10.0,
-                                                  color: Color(0xFF64748B),
+                                                  color: AppColors.muted,
                                                 ),
                                               ),
                                             ],
@@ -603,7 +606,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                             Text(job['service']!,
                                               style: TextStyle(
                                                 fontSize: 12.0,
-                                                color: Color(0xFF64748B),
+                                                color: AppColors.muted,
                                               ),
                                             ),
                                           ],
@@ -623,10 +626,10 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                               padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.0),
                                               decoration: BoxDecoration(
                                                 color: job['status'] == 'Paid'
-                                                  ? Color(0xFF4ADE80).withValues(alpha: 0.12)
+                                                  ? AppColors.success.withValues(alpha: 0.12)
                                                   : job['status'] == 'Pending'
-                                                    ? Color(0xFFF59E0B).withValues(alpha: 0.12)
-                                                    : Color(0xFFF87171).withValues(alpha: 0.12),
+                                                    ? AppColors.warning.withValues(alpha: 0.12)
+                                                    : AppColors.danger.withValues(alpha: 0.12),
                                                 borderRadius: BorderRadius.circular(20.0),
                                               ),
                                               child: Text(job['status']!,
@@ -634,10 +637,10 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                                   fontSize: 11.0,
                                                   fontWeight: FontWeight.bold,
                                                   color: job['status'] == 'Paid'
-                                                    ? Color(0xFF4ADE80)
+                                                    ? AppColors.success
                                                     : job['status'] == 'Pending'
-                                                      ? Color(0xFFF59E0B)
-                                                      : Color(0xFFF87171),
+                                                      ? AppColors.warning
+                                                      : AppColors.danger,
                                                 ),
                                               ),
                                             ),
@@ -654,7 +657,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               // this prevents an ugly trailing divider at the bottom of the list
                               if (!isLast)
                                 Divider(
-                                  color: Color(0xFF252836),
+                                  color: AppColors.border,
                                   thickness: 1.0,
                                   height: 1.0,
                                 ),
@@ -675,8 +678,8 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
               margin: EdgeInsets.symmetric(vertical: 10.0),
               padding: EdgeInsets.all(8.0),
               decoration: BoxDecoration(
-                color: Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -697,7 +700,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                             Text('April 2026',            /*        TO-DO: MAKE DATE NON-CONSTANT         */
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: Color(0xFF64748B),
+                                color: AppColors.muted,
                               ),
                             ),
                           ],
@@ -706,7 +709,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         Text('View All',
                           style: TextStyle(
                             fontSize: 12.0,
-                            color: Color(0xFF4ADE80),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -720,7 +723,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
                           decoration: BoxDecoration(
-                            color: Color(0xFF4ADE80).withValues(alpha: 0.12),
+                            color: AppColors.primary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20.0),
                           ),
                           child: Row(
@@ -730,7 +733,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 width: 8.0,
                                 height: 8.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFF4ADE80),
+                                  color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -738,7 +741,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               Text('Paid: 26',
                                 style: TextStyle(
                                   fontSize: 11.0,
-                                  color: Color(0xFF4ADE80),
+                                  color: AppColors.primary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -752,7 +755,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
                           decoration: BoxDecoration(
-                            color: Color(0xFFF59E0B).withValues(alpha: 0.12),
+                            color: AppColors.warning.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20.0),
                           ),
                           child: Row(
@@ -761,7 +764,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 width: 8.0,
                                 height: 8.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFF59E0B),
+                                  color: AppColors.warning,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -769,7 +772,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               Text('Pending: 8',
                                 style: TextStyle(
                                   fontSize: 11.0,
-                                  color: Color(0xFFF59E0B),
+                                  color: AppColors.warning,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -783,7 +786,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
                           decoration: BoxDecoration(
-                            color: Color(0xFFF87171).withValues(alpha: 0.12),
+                            color: AppColors.danger.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20.0),
                           ),
                           child: Row(
@@ -792,7 +795,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 width: 8.0,
                                 height: 8.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFF87171),
+                                  color: AppColors.danger,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -800,7 +803,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               Text('Overdue: 4',
                                 style: TextStyle(
                                   fontSize: 11.0,
-                                  color: Color(0xFFF87171),
+                                  color: AppColors.danger,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -813,7 +816,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
 
                   SizedBox(height: 12.0),
                   Divider(
-                    color: Color(0xFF252836),
+                    color: AppColors.border,
                     thickness: 1.0,
                     height: 1.0,
                   ),
@@ -828,7 +831,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         child: Text('Overdue',
                           style: TextStyle(
                             fontSize: 11.0,
-                            color: Color(0xFFF87171),
+                            color: AppColors.danger,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
                           ),
@@ -838,7 +841,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         return _buildPaymentTile(payment);
                       }).toList(),
 
-                      Divider(color: Color(0xFF252836), thickness: 1.0, height: 16.0),
+                      Divider(color: AppColors.border, thickness: 1.0, height: 16.0),
 
                       // PENDING SECTION
                       Padding(
@@ -846,7 +849,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         child: Text('Pending',
                           style: TextStyle(
                             fontSize: 11.0,
-                            color: Color(0xFFF59E0B),
+                            color: AppColors.warning,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
                           ),
@@ -856,15 +859,16 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         return _buildPaymentTile(payment);
                       }).toList(),
 
-                      Divider(color: Color(0xFF252836), thickness: 1.0, height: 16.0),
+                      Divider(color: AppColors.border, thickness: 1.0, height: 16.0),
 
                       // PAID SECTION
                       Padding(
                         padding: EdgeInsets.only(bottom: 4.0),
+                        // Matches the green Paid badges on the tiles below it
                         child: Text('Recently Paid',
                           style: TextStyle(
                             fontSize: 11.0,
-                            color: Color(0xFF4ADE80),
+                            color: AppColors.success,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
                           ),
@@ -886,8 +890,8 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
               margin: EdgeInsets.symmetric(vertical: 10.0),
               padding: EdgeInsets.all(12.0),
               decoration: BoxDecoration(
-                color: Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
               ),
               child: Column(
                 children: [
@@ -905,7 +909,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                           Text('Follow up required',
                             style: TextStyle(
                               fontSize: 12.0,
-                              color: Color(0xFF64748B),
+                              color: AppColors.muted,
                             ),
                           ),
                         ],
@@ -914,7 +918,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                       Text('View All',
                         style: TextStyle(
                           fontSize: 12.0,
-                          color: Color(0xFF4ADE80),
+                          color: AppColors.primary,
                         ),
                       ),
                     ],
@@ -923,14 +927,14 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                     return Column(
                       children: [
                         Divider(
-                          color: Color(0xFF252836),
+                          color: AppColors.border,
                           thickness: 1.0,
                           height: 8.0,
                         ),
                         Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(10.0),
+                            borderRadius: BorderRadius.circular(6.0),
                             onTap: () {
                               Navigator.push(
                                 context,
@@ -944,11 +948,11 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                               child: Row(
                                 children: [
                                   CircleAvatar(
-                                    backgroundColor: Color(0xFFF87171).withValues(alpha: 0.12),
+                                    backgroundColor: AppColors.danger.withValues(alpha: 0.12),
                                     child: Text(
                                       getInitials(client['name']!),
                                       style: TextStyle(
-                                        color: Color(0xFFF87171),
+                                        color: AppColors.danger,
                                         fontSize: 12.0,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -967,7 +971,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                       Text(client['days']!,
                                         style: TextStyle(
                                           fontSize: 12.0,
-                                          color: Color(0xFFF87171),
+                                          color: AppColors.danger,
                                         ),
                                       ),
                                     ],
@@ -977,7 +981,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                     style: TextStyle(
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFFF87171),
+                                      color: AppColors.danger,
                                     ),
                                   ),
                                 ],

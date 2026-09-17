@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:client_pilot/theme/app_colors.dart';
 
 class AddTask extends StatefulWidget {
   // The contacts list comes from the caller so the user can pick a linked contact.
@@ -40,10 +41,10 @@ class _AddTaskState extends State<AddTask> {
   // Low = green, High/Urgent = red, everything else = amber
   Color _priorityColor(String p) {
     switch (p) {
-      case 'Low':    return const Color(0xFF4ADE80);
+      case 'Low':    return AppColors.success;
       case 'High':
-      case 'Urgent': return const Color(0xFFF87171);
-      default:       return const Color(0xFFF59E0B);
+      case 'Urgent': return AppColors.danger;
+      default:       return AppColors.warning;
     }
   }
 
@@ -134,9 +135,9 @@ class _AddTaskState extends State<AddTask> {
       builder: (context, child) => Theme(
         data: ThemeData.dark().copyWith(
           colorScheme: const ColorScheme.dark(
-            primary:   Color(0xFF4ADE80),
-            onPrimary: Color(0xFF0B0D12),
-            surface:   Color(0xFF13161E),
+            primary:   AppColors.primary,
+            onPrimary: AppColors.background,
+            surface:   AppColors.card,
           ),
         ),
         child: child!,
@@ -163,7 +164,7 @@ class _AddTaskState extends State<AddTask> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF13161E),
+      backgroundColor: AppColors.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16.0)),
       ),
@@ -185,7 +186,7 @@ class _AddTaskState extends State<AddTask> {
                     },
                     child: const Text('Done',
                       style: TextStyle(
-                        color: Color(0xFF4ADE80),
+                        color: AppColors.primary,
                         fontSize: 16.0,
                         fontWeight: FontWeight.bold,
                       ),
@@ -201,7 +202,7 @@ class _AddTaskState extends State<AddTask> {
                 initialDateTime: initial,
                 onDateTimeChanged: (dt) => selected = dt,
                 // backgroundColor matches the bottom sheet so it looks seamless
-                backgroundColor: const Color(0xFF13161E),
+                backgroundColor: AppColors.card,
               ),
             ),
           ],
@@ -225,8 +226,8 @@ class _AddTaskState extends State<AddTask> {
                 .toList();
 
             return Dialog(
-              backgroundColor: const Color(0xFF13161E),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+              backgroundColor: AppColors.card,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
@@ -241,17 +242,17 @@ class _AddTaskState extends State<AddTask> {
                     // Search box inside the dialog
                     Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0B0D12),
-                        borderRadius: BorderRadius.circular(8.0),
-                        border: Border.all(color: const Color(0xFF252836)),
+                        color: AppColors.background,
+                        borderRadius: BorderRadius.circular(6.0),
+                        border: Border.all(color: AppColors.border),
                       ),
                       child: TextField(
                         autofocus: true,
                         onChanged: (val) => setDialogState(() => search = val),
                         decoration: const InputDecoration(
                           hintText: 'Search...',
-                          hintStyle: TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
-                          prefixIcon: Icon(Icons.search, color: Color(0xFF64748B), size: 18.0),
+                          hintStyle: TextStyle(color: AppColors.muted, fontSize: 14.0),
+                          prefixIcon: Icon(Icons.search, color: AppColors.muted, size: 18.0),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
                         ),
@@ -267,14 +268,14 @@ class _AddTaskState extends State<AddTask> {
                           ? const Padding(
                               padding: EdgeInsets.symmetric(vertical: 16.0),
                               child: Text('No contacts found',
-                                style: TextStyle(color: Color(0xFF64748B)),
+                                style: TextStyle(color: AppColors.muted),
                               ),
                             )
                           : ListView.separated(
                               shrinkWrap: true,
                               itemCount: filtered.length,
                               separatorBuilder: (_, __) => const Divider(
-                                color: Color(0xFF252836),
+                                color: AppColors.border,
                                 height: 1.0,
                                 thickness: 1.0,
                               ),
@@ -283,7 +284,7 @@ class _AddTaskState extends State<AddTask> {
                                 return Material(
                                   color: Colors.transparent,
                                   child: InkWell(
-                                    borderRadius: BorderRadius.circular(8.0),
+                                    borderRadius: BorderRadius.circular(6.0),
                                     onTap: () {
                                       // Update the form's linked contact, then close
                                       setState(() => _linkedContact = c);
@@ -305,7 +306,7 @@ class _AddTaskState extends State<AddTask> {
                                             Text(c['service']!,
                                               style: const TextStyle(
                                                 fontSize: 12.0,
-                                                color: Color(0xFF64748B),
+                                                color: AppColors.muted,
                                               ),
                                             ),
                                         ],
@@ -323,7 +324,7 @@ class _AddTaskState extends State<AddTask> {
                       child: TextButton(
                         onPressed: () => Navigator.pop(ctx),
                         style: TextButton.styleFrom(
-                          foregroundColor: const Color(0xFF64748B),
+                          foregroundColor: AppColors.muted,
                         ),
                         child: const Text('Cancel'),
                       ),
@@ -346,7 +347,7 @@ class _AddTaskState extends State<AddTask> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Task name is required'),
-          backgroundColor: Color(0xFFF87171),
+          backgroundColor: AppColors.danger,
         ),
       );
       return;
@@ -393,7 +394,7 @@ class _AddTaskState extends State<AddTask> {
         style: const TextStyle(
           fontSize: 11.0,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF64748B),
+          color: AppColors.muted,
           letterSpacing: 0.8,
         ),
       ),
@@ -409,17 +410,17 @@ class _AddTaskState extends State<AddTask> {
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 7.0),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF4ADE80).withValues(alpha: 0.15)
-              : const Color(0xFF252836),
+              ? AppColors.primary.withValues(alpha: 0.15)
+              : AppColors.border,
           borderRadius: BorderRadius.circular(20.0),
           border: Border.all(
-            color: isSelected ? const Color(0xFF4ADE80) : Colors.transparent,
+            color: isSelected ? AppColors.primary : Colors.transparent,
           ),
         ),
         child: Text(label,
           style: TextStyle(
             fontSize: 13.0,
-            color: isSelected ? const Color(0xFF4ADE80) : const Color(0xFF94A3B8),
+            color: isSelected ? AppColors.primary : AppColors.textSecondary,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -430,9 +431,9 @@ class _AddTaskState extends State<AddTask> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B0D12),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B0D12),
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 18.0),
@@ -448,7 +449,7 @@ class _AddTaskState extends State<AddTask> {
             onPressed: _saveTask,
             child: const Text('Save',
               style: TextStyle(
-                color: Color(0xFF4ADE80),
+                color: AppColors.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 16.0,
               ),
@@ -466,13 +467,13 @@ class _AddTaskState extends State<AddTask> {
             _sectionLabel('Task Name'),
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
                 // Red border only after the user tries to save with an empty name
                 border: Border.all(
                   color: _nameTouched && _nameController.text.trim().isEmpty
-                      ? const Color(0xFFF87171)
-                      : const Color(0xFF252836),
+                      ? AppColors.danger
+                      : AppColors.border,
                 ),
               ),
               child: TextField(
@@ -480,7 +481,7 @@ class _AddTaskState extends State<AddTask> {
                 onChanged: (_) => setState(() => _nameTouched = true),
                 decoration: const InputDecoration(
                   hintText: 'Enter name...',
-                  hintStyle: TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
+                  hintStyle: TextStyle(color: AppColors.muted, fontSize: 14.0),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                 ),
@@ -494,17 +495,17 @@ class _AddTaskState extends State<AddTask> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
-                border: Border.all(color: const Color(0xFF252836)),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
+                border: Border.all(color: AppColors.border),
               ),
               child: DropdownButton<String>(
                 value: _taskType,
                 onChanged: (val) => setState(() => _taskType = val!),
-                dropdownColor: const Color(0xFF1A1E2A),
+                dropdownColor: AppColors.cardAlt,
                 underline: const SizedBox.shrink(), // hides the default underline
                 isExpanded: true,
-                style: const TextStyle(color: Colors.white, fontSize: 14.0),
+                style: const TextStyle(color: AppColors.text, fontSize: 14.0),
                 items: ['Call', 'Text', 'Other'].map((type) => DropdownMenuItem(
                   value: type,
                   child: Text(type),
@@ -519,9 +520,9 @@ class _AddTaskState extends State<AddTask> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
-                border: Border.all(color: const Color(0xFF252836)),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
+                border: Border.all(color: AppColors.border),
               ),
               child: Row(
                 children: [
@@ -529,7 +530,7 @@ class _AddTaskState extends State<AddTask> {
                   _linkedContact == null
                       ? const Text('None',
                           style: TextStyle(
-                            color: Color(0xFF64748B),
+                            color: AppColors.muted,
                             fontSize: 14.0,
                           ))
                       : Text(_linkedContact!['name'] ?? '',
@@ -546,7 +547,7 @@ class _AddTaskState extends State<AddTask> {
                         : _showContactPicker,
                     child: const Text('Add / Remove',
                       style: TextStyle(
-                        color: Color(0xFF4ADE80),
+                        color: AppColors.primary,
                         fontSize: 13.0,
                         fontWeight: FontWeight.w500,
                       ),
@@ -562,16 +563,16 @@ class _AddTaskState extends State<AddTask> {
             _sectionLabel('Description'),
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
-                border: Border.all(color: const Color(0xFF252836)),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
+                border: Border.all(color: AppColors.border),
               ),
               child: TextField(
                 controller: _descriptionController,
                 maxLines: 5,
                 decoration: const InputDecoration(
                   hintText: 'Add details about this task...',
-                  hintStyle: TextStyle(color: Color(0xFF64748B), fontSize: 14.0),
+                  hintStyle: TextStyle(color: AppColors.muted, fontSize: 14.0),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                 ),
@@ -585,14 +586,14 @@ class _AddTaskState extends State<AddTask> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
-                border: Border.all(color: const Color(0xFF252836)),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
+                border: Border.all(color: AppColors.border),
               ),
               child: DropdownButton<String>(
                 value: _priority,
                 onChanged: (val) => setState(() => _priority = val!),
-                dropdownColor: const Color(0xFF1A1E2A),
+                dropdownColor: AppColors.cardAlt,
                 underline: const SizedBox.shrink(),
                 isExpanded: true,
                 // selectedItemBuilder controls how the chosen value looks in the
@@ -647,14 +648,14 @@ class _AddTaskState extends State<AddTask> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14.0, vertical: 14.0),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF13161E),
-                        borderRadius: BorderRadius.circular(10.0),
-                        border: Border.all(color: const Color(0xFF252836)),
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(6.0),
+                        border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
                         children: [
                           const Icon(Icons.calendar_today_outlined,
-                              size: 16.0, color: Color(0xFF64748B)),
+                              size: 16.0, color: AppColors.muted),
                           const SizedBox(width: 8.0),
                           Text(
                             _dueDate != null
@@ -663,8 +664,8 @@ class _AddTaskState extends State<AddTask> {
                             style: TextStyle(
                               fontSize: 13.0,
                               color: _dueDate != null
-                                  ? Colors.white
-                                  : const Color(0xFF64748B),
+                                  ? AppColors.text
+                                  : AppColors.muted,
                             ),
                           ),
                         ],
@@ -681,14 +682,14 @@ class _AddTaskState extends State<AddTask> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14.0, vertical: 14.0),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF13161E),
-                        borderRadius: BorderRadius.circular(10.0),
-                        border: Border.all(color: const Color(0xFF252836)),
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(6.0),
+                        border: Border.all(color: AppColors.border),
                       ),
                       child: Row(
                         children: [
                           const Icon(Icons.access_time_outlined,
-                              size: 16.0, color: Color(0xFF64748B)),
+                              size: 16.0, color: AppColors.muted),
                           const SizedBox(width: 8.0),
                           Text(
                             _dueTime != null
@@ -697,8 +698,8 @@ class _AddTaskState extends State<AddTask> {
                             style: TextStyle(
                               fontSize: 13.0,
                               color: _dueTime != null
-                                  ? Colors.white
-                                  : const Color(0xFF64748B),
+                                  ? AppColors.text
+                                  : AppColors.muted,
                             ),
                           ),
                         ],
@@ -716,9 +717,9 @@ class _AddTaskState extends State<AddTask> {
             Container(
               padding: const EdgeInsets.all(14.0),
               decoration: BoxDecoration(
-                color: const Color(0xFF13161E),
-                borderRadius: BorderRadius.circular(10.0),
-                border: Border.all(color: const Color(0xFF252836)),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(6.0),
+                border: Border.all(color: AppColors.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -760,10 +761,10 @@ class _AddTaskState extends State<AddTask> {
               child: ElevatedButton(
                 onPressed: _saveTask,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF4ADE80),
-                  foregroundColor: const Color(0xFF0B0D12),
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.background,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
+                    borderRadius: BorderRadius.circular(6.0),
                   ),
                 ),
                 child: Text(widget.task != null ? 'Update Task' : 'Save Task',
