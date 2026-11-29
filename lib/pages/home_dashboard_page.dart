@@ -383,10 +383,12 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 fontSize: 12.0,
                               ),
                             ),
+                            // Green like the other positive stats — gaining
+                            // clients is good news, same as revenue going up
                             Text('^ 3 new',
                               style: TextStyle(
                                 fontSize: 12.0,
-                                color: AppColors.primary,
+                                color: AppColors.success,
                               ),
                             ),
                           ],
