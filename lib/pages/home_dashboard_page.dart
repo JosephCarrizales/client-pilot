@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
+import 'package:client_pilot/pages/schedule_page.dart';
 
 class HomeDashboardPage extends StatefulWidget {
   const HomeDashboardPage({super.key});
@@ -522,10 +523,29 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                           ],
                         ),
                         Spacer(),
-                        Text('View All',
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            color: AppColors.primary,
+
+                        // Opens the full schedule — today plus everything upcoming.
+                        // Material + InkWell gives the tap ripple; the padding
+                        // widens the hit area so two small words are easy to hit
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(6.0),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const SchedulePage()),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.0, vertical: 6.0),
+                              child: Text('View All',
+                                style: TextStyle(
+                                  fontSize: 12.0,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],

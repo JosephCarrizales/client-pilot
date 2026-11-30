@@ -1,12 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:client_pilot/theme/app_colors.dart';
+import 'package:client_pilot/data/app_data.dart';
+import 'package:client_pilot/widgets/add_contact_form.dart';
 
 // ClientDetailPage receives a Map<String, String> of client data.
 // Any field that is absent from the map simply won't render — no crashes.
-class ClientDetailPage extends StatelessWidget {
+//
+// StatefulWidget because editing the contact has to redraw this page.
+class ClientDetailPage extends StatefulWidget {
   final Map<String, String> client;
 
   const ClientDetailPage({super.key, required this.client});
+
+  @override
+  State<ClientDetailPage> createState() => _ClientDetailPageState();
+}
+
+class _ClientDetailPageState extends State<ClientDetailPage> {
+
+  // Shorthand so the rest of this class keeps reading 'client' rather than
+  // 'widget.client' — the page body was written before it became stateful.
+  Map<String, String> get client => widget.client;
+
+  // Opens the contact form pre-filled, then writes any changes back.
+  Future<void> _editContact() async {
+    final updated = await Navigator.push<Map<String, String>>(
+      context,
+      MaterialPageRoute(builder: (_) => AddContactForm(contact: client)),
+    );
+    if (updated == null || !mounted) return;
+
+    // This page gets opened from nine different places, and a few of them hand
+    // it a job or payment row that copied the contact's details rather than the
+    // contact record itself. So look the real contact up in kContacts by name —
+    // matching on the OLD name, before the update is applied — to make sure the
+    // edit lands on the source record and not a copy of it.
+    final source = kContacts.firstWhere(
+      (c) => c['name'] == client['name'],
+      orElse: () => client,
+    );
+
+    setState(() {
+      // Updating the map in place rather than popping a result back. Every page
+      // shares these same map objects, so one write updates all of them and the
+      // nine call sites don't each need their own result handling.
+      source.addAll(updated);
+
+      // When we arrived through a job row, 'source' and 'client' are different
+      // maps — update this one too so the page redraws with the new details
+      client.addAll(updated);
+    });
+  }
 
   // Derives color from payment status string — used in avatar, pill, and section accents.
   Color _statusColor(String? status) {
@@ -126,6 +170,16 @@ class ClientDetailPage extends StatelessWidget {
         ),
         centerTitle: true,
         elevation: 0,
+        actions: [
+          // Edit works from wherever this page was opened — contacts, the
+          // dashboard, a task, a schedule row
+          IconButton(
+            icon: const Icon(Icons.edit_outlined, size: 20.0),
+            color: AppColors.primary,
+            tooltip: 'Edit contact',
+            onPressed: _editContact,
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),

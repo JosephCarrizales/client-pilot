@@ -3,7 +3,12 @@ import 'package:client_pilot/theme/app_colors.dart';
 import 'package:flutter/services.dart';
 
 class AddContactForm extends StatefulWidget {
-  const AddContactForm({super.key});
+  // When a contact is passed in we're editing it and every field starts
+  // pre-filled. When null we're creating a brand new one.
+  // Same approach AddTask uses for its edit mode.
+  final Map<String, String>? contact;
+
+  const AddContactForm({super.key, this.contact});
 
   @override
   State<AddContactForm> createState() => _AddContactFormState();
@@ -21,8 +26,12 @@ class _AddContactFormState extends State<AddContactForm> {
 
   bool _nameTouched  = false;
   bool _phoneTouched = false;
-  // (123) 456-7890 is exactly 14 chars after PhoneInputFormatter runs
-  bool get _isPhoneComplete => _phoneController.text.length == 14;
+  // Counts digits rather than total length. Measuring the whole string only
+  // worked for '(123) 456-7890' straight out of PhoneInputFormatter — a stored
+  // number like '555-111-2222' is 12 chars and got rejected as incomplete,
+  // which blocked saving any edit to an existing contact.
+  bool get _isPhoneComplete =>
+      _phoneController.text.replaceAll(RegExp(r'[^0-9]'), '').length == 10;
   bool get _isNameValid     => _nameController.text.trim().isNotEmpty;
 
   // ── Service type ────────────────────────────────────────────────────────────
@@ -147,6 +156,75 @@ class _AddContactFormState extends State<AddContactForm> {
         });
       }
     });
+
+    // Everything below only runs when editing — skip it for a new contact
+    if (widget.contact == null) return;
+    final c = widget.contact!;
+
+    _nameController.text    = c['name']    ?? '';
+    _phoneController.text   = _formatPhone(c['phone'] ?? '');
+    _emailController.text   = c['email']   ?? '';
+    _addressController.text = c['address'] ?? '';
+    _priceController.text   = c['price']   ?? '';
+    _notesController.text   = c['notes']   ?? '';
+
+    // Services are stored joined as 'Lawn Mowing, Hedge Trimming', so split
+    // them back apart. A contact may have a service that isn't in the master
+    // list (someone typed a custom one), so add those in too or they wouldn't
+    // show up as options.
+    final services = (c['service'] ?? '').split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty);
+    for (final s in services) {
+      if (!_masterServices.contains(s)) _masterServices.add(s);
+      _selectedServices.add(s);
+    }
+
+    // Schedule is stored as the display string — either 'Weekly' or
+    // 'Weekly starting Jul 21, 2026'. Split the label off the date and restore
+    // both. A label that isn't one of the presets (like 'Every Monday') came
+    // from the custom field, so put it back there.
+    final schedule = c['schedule'] ?? '';
+    if (schedule.isNotEmpty) {
+      final parts = schedule.split(' starting ');
+      final label = parts[0].trim();
+
+      if (_schedulePresets.contains(label)) {
+        _selectedSchedule = label;
+      } else {
+        _selectedSchedule = 'Custom';
+        _customScheduleController.text = label;
+      }
+
+      if (parts.length > 1) _startDate = _parseDate(parts[1].trim());
+    }
+  }
+
+  // Stored contacts keep phones as '555-111-2222', but PhoneInputFormatter
+  // writes '(555) 111-2222'. Reformat on load so an edited contact matches the
+  // style of a freshly typed one. Anything that isn't 10 digits is left as-is
+  // rather than mangled.
+  String _formatPhone(String raw) {
+    final digits = raw.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.length != 10) return raw;
+    return '(${digits.substring(0, 3)}) ${digits.substring(3, 6)}-${digits.substring(6)}';
+  }
+
+  // Reverses _formatDate — turns 'Jul 21, 2026' back into a DateTime so the
+  // start date survives an edit instead of being silently dropped.
+  // Returns null on anything malformed rather than crashing on bad data.
+  DateTime? _parseDate(String s) {
+    try {
+      const months = ['Jan','Feb','Mar','Apr','May','Jun',
+                      'Jul','Aug','Sep','Oct','Nov','Dec'];
+      // Drop the comma, then split: 'Jul 21, 2026' -> ['Jul', '21', '2026']
+      final parts = s.replaceAll(',', '').split(' ');
+      final month = months.indexOf(parts[0]) + 1;
+      if (month == 0) return null; // indexOf returned -1, not a real month
+      return DateTime(int.parse(parts[2]), month, int.parse(parts[1]));
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -187,7 +265,10 @@ class _AddContactFormState extends State<AddContactForm> {
       'schedule': _scheduleDisplayText,
       'price':    _priceController.text.trim(),
       'notes':    _notesController.text.trim(),
-      'status':   'Pending',
+      // Keep whatever payment status the contact already had. This form has no
+      // status field, so hardcoding 'Pending' would quietly reset a client from
+      // Paid back to Pending just for editing their phone number.
+      'status':   widget.contact?['status'] ?? 'Pending',
     };
     Navigator.pop(context, newClient);
   }
@@ -204,8 +285,9 @@ class _AddContactFormState extends State<AddContactForm> {
           icon: const Icon(Icons.close, color: AppColors.text),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('New Contact',
-          style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
+        // Title reflects which mode we're in, same as AddTask does
+        title: Text(widget.contact != null ? 'Edit Contact' : 'New Contact',
+          style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
         ),
         actions: [
           TextButton(
@@ -673,8 +755,8 @@ class _AddContactFormState extends State<AddContactForm> {
           foregroundColor: AppColors.background,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
         ),
-        child: const Text('Save Contact',
-          style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+        child: Text(widget.contact != null ? 'Update Contact' : 'Save Contact',
+          style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
         ),
       ),
     );

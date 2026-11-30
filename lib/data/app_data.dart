@@ -9,3 +9,45 @@ final List<Map<String, String>> kContacts = [
   {'name': 'Tom Harrington', 'service': 'Lawn Mowing',    'phone': '555-999-0000', 'email': 'tomh@example.com',    'schedule': 'Every Tuesday',   'price': '\$75',  'status': 'Overdue', 'address': '77 Ridgeline Rd', 'notes': 'Called twice — no response. Try again Friday.'},
   {'name': 'Karen Mills',    'service': 'Cleanup',        'phone': '555-222-3333', 'email': 'karen@example.com',   'schedule': 'Monthly',         'price': '\$90',  'status': 'Overdue', 'address': '31 Sunset Blvd',  'notes': 'Left voicemail. Follow up by end of week.'},
 ];
+
+// Builds a 'YYYY-MM-DD' string for a day relative to today.
+// Jobs are dated this way instead of with fixed dates so the demo data never
+// goes stale — hardcode a real date and every job reads as past due in a month.
+//
+// Passing the day straight into the DateTime constructor (rather than adding a
+// Duration) lets Dart roll the month and year over for us, so day 35 of November
+// correctly becomes December 5th.
+String _dayFromToday(int daysAhead) {
+  final now = DateTime.now();
+  final d   = DateTime(now.year, now.month, now.day + daysAhead);
+  // padLeft(2, '0') turns 3 into '03' so the string is always the same width
+  return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+// Every scheduled job, today and upcoming. The dashboard filters this down to
+// today's jobs; the schedule page shows the whole thing grouped by day.
+// Same single-source-of-truth idea as kContacts above.
+final List<Map<String, String>> kScheduledJobs = [
+
+  // ── Today ─────────────────────────────────────────────────────────────────
+  {'name': 'Marcus Webb',    'service': 'Lawn Mowing',         'date': _dayFromToday(0),  'time': '8:00 AM',  'price': '\$85',  'status': 'Paid',    'phone': '555-111-2222', 'email': 'marcus@example.com', 'schedule': 'Every Monday',    'address': '12 Oak Lane',     'notes': 'Gate code is 1234. Dog in backyard — keep closed.'},
+  {'name': 'Sandra Torres',  'service': 'Hedge Trimming',      'date': _dayFromToday(0),  'time': '10:30 AM', 'price': '\$65',  'status': 'Paid',    'phone': '555-333-4444', 'email': 'sandra@example.com', 'schedule': 'Every Wednesday', 'address': '88 Maple Ave',    'notes': 'Prefers contact by text only.'},
+  {'name': 'Derek Liu',      'service': 'Lawn Mowing + Edging','date': _dayFromToday(0),  'time': '1:00 PM',  'price': '\$120', 'status': 'Pending', 'phone': '555-555-6666', 'email': 'derek@example.com',  'schedule': 'Every Friday',    'address': '5 Birchwood Ct',  'notes': ''},
+  {'name': 'Brenda Okafor',  'service': 'Leaf Cleanup',        'date': _dayFromToday(0),  'time': '3:30 PM',  'price': '\$55',  'status': 'Pending', 'phone': '555-777-8888', 'email': 'brenda@example.com', 'schedule': 'Bi-weekly',       'address': '200 Elm Street',  'notes': 'Invoice sent — waiting on check.'},
+  {'name': 'Tom Harrington', 'service': 'Lawn Mowing',         'date': _dayFromToday(0),  'time': '5:00 PM',  'price': '\$75',  'status': 'Overdue', 'phone': '555-999-0000', 'email': 'tomh@example.com',   'schedule': 'Every Tuesday',   'address': '77 Ridgeline Rd', 'notes': 'Called twice — no response. Try again Friday.'},
+
+  // ── Tomorrow ──────────────────────────────────────────────────────────────
+  {'name': 'Karen Mills',    'service': 'Cleanup',             'date': _dayFromToday(1),  'time': '9:00 AM',  'price': '\$90',  'status': 'Pending', 'phone': '555-222-3333', 'email': 'karen@example.com',  'schedule': 'Monthly',         'address': '31 Sunset Blvd',  'notes': 'Left voicemail. Follow up by end of week.'},
+  {'name': 'Marcus Webb',    'service': 'Gutter Clearing',     'date': _dayFromToday(1),  'time': '2:00 PM',  'price': '\$110', 'status': 'Pending', 'phone': '555-111-2222', 'email': 'marcus@example.com', 'schedule': 'One-off',         'address': '12 Oak Lane',     'notes': 'Ladder access through side gate.'},
+
+  // ── Later this week ───────────────────────────────────────────────────────
+  {'name': 'Sandra Torres',  'service': 'Hedge Trimming',      'date': _dayFromToday(3),  'time': '10:30 AM', 'price': '\$65',  'status': 'Pending', 'phone': '555-333-4444', 'email': 'sandra@example.com', 'schedule': 'Every Wednesday', 'address': '88 Maple Ave',    'notes': 'Prefers contact by text only.'},
+  {'name': 'Derek Liu',      'service': 'Lawn Mowing + Edging','date': _dayFromToday(4),  'time': '1:00 PM',  'price': '\$120', 'status': 'Pending', 'phone': '555-555-6666', 'email': 'derek@example.com',  'schedule': 'Every Friday',    'address': '5 Birchwood Ct',  'notes': ''},
+  {'name': 'Tom Harrington', 'service': 'Leaf Cleanup',        'date': _dayFromToday(4),  'time': '4:00 PM',  'price': '\$70',  'status': 'Pending', 'phone': '555-999-0000', 'email': 'tomh@example.com',   'schedule': 'Every Tuesday',   'address': '77 Ridgeline Rd', 'notes': ''},
+
+  // ── Next week ─────────────────────────────────────────────────────────────
+  {'name': 'Marcus Webb',    'service': 'Lawn Mowing',         'date': _dayFromToday(7),  'time': '8:00 AM',  'price': '\$85',  'status': 'Pending', 'phone': '555-111-2222', 'email': 'marcus@example.com', 'schedule': 'Every Monday',    'address': '12 Oak Lane',     'notes': 'Gate code is 1234. Dog in backyard — keep closed.'},
+  {'name': 'Brenda Okafor',  'service': 'Leaf Cleanup',        'date': _dayFromToday(8),  'time': '11:00 AM', 'price': '\$55',  'status': 'Pending', 'phone': '555-777-8888', 'email': 'brenda@example.com', 'schedule': 'Bi-weekly',       'address': '200 Elm Street',  'notes': ''},
+  {'name': 'Sandra Torres',  'service': 'Hedge Trimming',      'date': _dayFromToday(10), 'time': '10:30 AM', 'price': '\$65',  'status': 'Pending', 'phone': '555-333-4444', 'email': 'sandra@example.com', 'schedule': 'Every Wednesday', 'address': '88 Maple Ave',    'notes': 'Prefers contact by text only.'},
+  {'name': 'Karen Mills',    'service': 'Pressure Washing',    'date': _dayFromToday(12), 'time': '9:30 AM',  'price': '\$150', 'status': 'Pending', 'phone': '555-222-3333', 'email': 'karen@example.com',  'schedule': 'One-off',         'address': '31 Sunset Blvd',  'notes': 'Quoted over the phone — confirm before starting.'},
+];
