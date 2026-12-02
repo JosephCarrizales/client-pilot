@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 import 'package:client_pilot/pages/schedule_page.dart';
+import 'package:client_pilot/data/app_data.dart';
 
 class HomeDashboardPage extends StatefulWidget {
   const HomeDashboardPage({super.key});
@@ -371,7 +372,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('38',
+                            Text('$kActiveClientCount',
                               style: TextStyle(
                                 fontSize: 28.0,
                                 fontWeight: FontWeight.bold,
@@ -420,7 +421,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('7',
+                            Text('${kJobsToday.length}',
                               style: TextStyle(
                                 fontSize: 28.0,
                                 fontWeight: FontWeight.bold,
@@ -462,7 +463,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('\$640',
+                            Text('\$$kOverdueTotal',
                               style: TextStyle(
                                 fontSize: 28.0,
                                 fontWeight: FontWeight.bold,
@@ -514,7 +515,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            Text('7 jobs • 4 remaining',
+                            Text('${kJobsToday.length} jobs • $kJobsRemainingToday remaining',
                               style: TextStyle(
                                 fontSize: 12.0,
                                 color: AppColors.muted,
@@ -719,7 +720,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            Text('April 2026',            /*        TO-DO: MAKE DATE NON-CONSTANT         */
+                            Text(kCurrentMonthLabel,
                               style: TextStyle(
                                 fontSize: 12.0,
                                 color: AppColors.muted,
@@ -760,7 +761,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 ),
                               ),
                               SizedBox(width: 6.0),
-                              Text('Paid: 26',
+                              Text('Paid: ${kClientsWithStatus('Paid')}',
                                 style: TextStyle(
                                   fontSize: 11.0,
                                   color: AppColors.primary,
@@ -791,7 +792,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 ),
                               ),
                               SizedBox(width: 6.0),
-                              Text('Pending: 8',
+                              Text('Pending: ${kClientsWithStatus('Pending')}',
                                 style: TextStyle(
                                   fontSize: 11.0,
                                   color: AppColors.warning,
@@ -822,7 +823,7 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
                                 ),
                               ),
                               SizedBox(width: 6.0),
-                              Text('Overdue: 4',
+                              Text('Overdue: ${kClientsWithStatus('Overdue')}',
                                 style: TextStyle(
                                   fontSize: 11.0,
                                   color: AppColors.danger,

@@ -53,8 +53,9 @@ class _SchedulePageState extends State<SchedulePage> {
       if (byDate != 0) return byDate;
 
       // Same day, so fall back to clock order. This can't be a string compare:
-      // '10:30 AM' sorts before '8:00 AM' alphabetically, which is wrong
-      return _minutesOfDay(a['time']!).compareTo(_minutesOfDay(b['time']!));
+      // '10:30 AM' sorts before '8:00 AM' alphabetically, which is wrong.
+      // minutesOfDay lives in app_data.dart because the dashboard needs it too
+      return minutesOfDay(a['time']!).compareTo(minutesOfDay(b['time']!));
     });
 
     final grouped = <String, List<Map<String, String>>>{};
@@ -64,22 +65,6 @@ class _SchedulePageState extends State<SchedulePage> {
       grouped.putIfAbsent(_dayLabel(job['date']!), () => []).add(job);
     }
     return grouped;
-  }
-
-  // '8:00 AM' becomes 480 (8 × 60). Converting to a plain number is what lets
-  // the sort above put 8:00 AM before 10:30 AM.
-  int _minutesOfDay(String time) {
-    final parts  = time.split(' ');      // ['8:00', 'AM']
-    final hm     = parts[0].split(':');  // ['8', '00']
-    var   hour   = int.parse(hm[0]);
-    final minute = int.parse(hm[1]);
-
-    // 12 is the odd one out on a 12-hour clock: 12 AM is hour 0 and 12 PM is
-    // hour 12, so zero it first and let the PM check below add the 12 back
-    if (hour == 12) hour = 0;
-    if (parts[1] == 'PM') hour += 12;
-
-    return hour * 60 + minute;
   }
 
   // ── Date labels ───────────────────────────────────────────────────────────
