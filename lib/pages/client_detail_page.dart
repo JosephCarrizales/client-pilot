@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/data/app_data.dart';
 import 'package:client_pilot/widgets/add_contact_form.dart';
@@ -32,13 +33,10 @@ class _ClientDetailPageState extends State<ClientDetailPage> {
 
     // This page gets opened from nine different places, and a few of them hand
     // it a job or payment row that copied the contact's details rather than the
-    // contact record itself. So look the real contact up in kContacts by name —
-    // matching on the OLD name, before the update is applied — to make sure the
-    // edit lands on the source record and not a copy of it.
-    final source = kContacts.firstWhere(
-      (c) => c['name'] == client['name'],
-      orElse: () => client,
-    );
+    // contact record itself. Look the real contact up by name — using the OLD
+    // name, before the update is applied — so the edit lands on the source
+    // record and not a copy of it.
+    final source = kContactByName(client['name']) ?? client;
 
     setState(() {
       // Updating the map in place rather than popping a result back. Every page
@@ -247,11 +245,26 @@ class _ClientDetailPageState extends State<ClientDetailPage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _actionButton(Icons.phone_outlined, 'Call'),
+                  _actionButton(
+                    icon: Icons.phone_outlined,
+                    label: 'Call',
+                    enabled: (client['phone'] ?? '').isNotEmpty,
+                    onTap: () => _launch('tel', client['phone']),
+                  ),
                   _verticalDivider(),
-                  _actionButton(Icons.chat_bubble_outline, 'Text'),
+                  _actionButton(
+                    icon: Icons.chat_bubble_outline,
+                    label: 'Text',
+                    enabled: (client['phone'] ?? '').isNotEmpty,
+                    onTap: () => _launch('sms', client['phone']),
+                  ),
                   _verticalDivider(),
-                  _actionButton(Icons.mail_outline, 'Email'),
+                  _actionButton(
+                    icon: Icons.mail_outline,
+                    label: 'Email',
+                    enabled: (client['email'] ?? '').isNotEmpty,
+                    onTap: () => _launch('mailto', client['email']),
+                  ),
                 ],
               ),
             ),
@@ -308,27 +321,58 @@ class _ClientDetailPageState extends State<ClientDetailPage> {
     );
   }
 
+  // Hands a URI to the OS and lets it pick the app: tel: opens the dialer,
+  // sms: the messages app, mailto: the mail app.
+  //
+  // Worth knowing: tel: does nothing on the iOS Simulator, because there's no
+  // Phone app installed there. It only actually rings on a real device.
+  Future<void> _launch(String scheme, String? value) async {
+    if (value == null || value.isEmpty) return;
+    await launchUrl(Uri(scheme: scheme, path: value));
+  }
+
   // Builds one of the three circular action buttons (Call / Text / Email).
-  Widget _actionButton(IconData icon, String label) {
-    return Column(
-      children: [
-        Container(
-          width: 48.0,
-          height: 48.0,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.12),
-            shape: BoxShape.circle,
+  // 'enabled' is false when the contact has no number or email — the button
+  // greys out instead of sitting there looking tappable and doing nothing.
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required bool enabled,
+    required VoidCallback onTap,
+  }) {
+    final color = enabled ? AppColors.primary : AppColors.disabled;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6.0),
+        // A null onTap is what makes InkWell skip its ripple, so a disabled
+        // button gives no feedback rather than pretending to work
+        onTap: enabled ? onTap : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+          child: Column(
+            children: [
+              Container(
+                width: 48.0,
+                height: 48.0,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: color, size: 22.0),
+              ),
+              const SizedBox(height: 6.0),
+              Text(label,
+                style: TextStyle(
+                  fontSize: 12.0,
+                  color: enabled ? AppColors.muted : AppColors.disabled,
+                ),
+              ),
+            ],
           ),
-          child: Icon(icon, color: AppColors.primary, size: 22.0),
         ),
-        const SizedBox(height: 6.0),
-        Text(label,
-          style: const TextStyle(
-            fontSize: 12.0,
-            color: AppColors.muted,
-          ),
-        ),
-      ],
+      ),
     );
   }
 

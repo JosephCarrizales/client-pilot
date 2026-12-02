@@ -14,26 +14,10 @@ class TasksPage extends StatefulWidget {
 
 class _TasksPageState extends State<TasksPage> {
 
-  // 'final' is correct here — we never reassign the list variable itself,
-  // we just call .add() on it. final + mutable list = safe.
-  final List<Map<String, String>> tasks = [
-    {
-      'title':      'Follow up on payment',
-      'clientName': 'Tom Harrington',
-      'dueDate':    '2026-07-08',
-      'priority':   'High',
-      'status':     'Pending',
-      'taskType':   'Call',
-    },
-    {
-      'title':      'Send invoice',
-      'clientName': 'Karen Mills',
-      'dueDate':    '2026-07-10',
-      'priority':   'Normal',
-      'status':     'Pending',
-      'taskType':   'Email',
-    },
-  ];
+  // Points at the shared list in app_data.dart rather than holding its own copy,
+  // so the dashboard's task counts and this page can't disagree. Adding and
+  // removing still works — it's the same mutable list, just stored elsewhere.
+  List<Map<String, String>> get tasks => kTasks;
 
   // Built from the shared list so the task detail page can look up any contact
   // by name. Keyed by name because that's what the task map stores.

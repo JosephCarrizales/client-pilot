@@ -18,8 +18,12 @@ class _HomePageState extends State<HomePage> {
   //static const TextStyle optionStyle = TextStyle(
     //fontSize: 30, fontWeight: FontWeight.bold);
 
-  final List<Widget> widgetOptions = <Widget>[
-    HomeDashboardPage(),
+  // Built inside a getter rather than a plain field because the dashboard needs
+  // onItemTapped passed in, and a field initializer can't reference the class
+  // it belongs to yet.
+  List<Widget> get widgetOptions => <Widget>[
+    // Tapping the dashboard's tasks line jumps to the Tasks tab (index 2)
+    HomeDashboardPage(onViewTasks: () => onItemTapped(2)),
     ContactsPage(),
     TasksPage(),
     NotificationsPage(),

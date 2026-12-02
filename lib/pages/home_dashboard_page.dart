@@ -1,19 +1,23 @@
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:client_pilot/theme/app_colors.dart';
 import 'package:client_pilot/pages/client_detail_page.dart';
 import 'package:client_pilot/pages/schedule_page.dart';
 import 'package:client_pilot/data/app_data.dart';
 
 class HomeDashboardPage extends StatefulWidget {
-  const HomeDashboardPage({super.key});
+  // Called when the tasks line is tapped. HomePage owns which tab is showing,
+  // so it hands us a callback rather than us trying to switch tabs from here.
+  final VoidCallback? onViewTasks;
+
+  const HomeDashboardPage({super.key, this.onViewTasks});
 
   @override
   State<HomeDashboardPage> createState() => _HomeDashboardPageState();
 }
 
 class _HomeDashboardPageState extends State<HomeDashboardPage> {
-  int selectedTaskFilter = 0; // Due today (default)
 
   final List<Map<String, String>> todayJobs = [
     {'name': 'Marcus Webb',    'service': 'Lawn Mowing',        'time': '8:00 AM',  'price': '\$85',  'status': 'Paid',    'phone': '555-111-2222', 'email': 'marcus@example.com',  'schedule': 'Every Monday',    'address': '12 Oak Lane',       'notes': 'Gate code is 1234. Dog in backyard — keep closed.'},
@@ -117,6 +121,232 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
     return parts[0][0] + parts[1][0];
   }
 
+  // ── Next job card ──────────────────────────────────────────────────────────
+
+  // Hands a tel: URI to the OS, which shows the native call prompt.
+  // Same approach the task detail page uses.
+  Future<void> _callClient(Map<String, String> job) async {
+    final phone = job['phone'] ?? '';
+    if (phone.isEmpty) return;
+    await launchUrl(Uri(scheme: 'tel', path: phone));
+  }
+
+  // Opens the job's address in the phone's maps app. The plain https form works
+  // on both platforms — iOS hands it to Apple Maps, Android to Google Maps — so
+  // there's no need for a different URL scheme per platform. Uri.https also
+  // escapes the address for us, which matters because they contain spaces.
+  Future<void> _navigateToJob(Map<String, String> job) async {
+    final address = job['address'] ?? '';
+    if (address.isEmpty) return;
+    await launchUrl(
+      Uri.https('maps.google.com', '/maps', {'q': address}),
+      mode: LaunchMode.externalApplication,
+    );
+  }
+
+  // Opens the client's own page. A job only carries a copy of their details,
+  // so look the real contact up first — otherwise an edit made from there
+  // would write to the copy and leave the actual contact unchanged.
+  void _openContact(Map<String, String> job) {
+    final contact = kContactByName(job['name']) ?? job;
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ClientDetailPage(client: contact)),
+    );
+  }
+
+  Widget _buildNextJobCard() {
+    final job = kNextJob;
+
+    // Say so plainly rather than rendering an empty card
+    if (job == null) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(6.0),
+        ),
+        child: const Text('No upcoming jobs',
+          style: TextStyle(color: AppColors.muted, fontSize: 14.0),
+        ),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16.0),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(6.0),
+        boxShadow: const [
+          BoxShadow(color: AppColors.shadow, blurRadius: 8.0, offset: Offset(0, 2)),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          // Label on the left, when it starts on the right
+          Row(
+            children: [
+              const Text('NEXT JOB',
+                style: TextStyle(
+                  fontSize: 11.0,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.muted,
+                  letterSpacing: 0.8,
+                ),
+              ),
+              const Spacer(),
+              Text(kJobWhenLabel(job),
+                style: const TextStyle(
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10.0),
+
+          Row(
+            children: [
+              // Tapping the name opens the client's page. The chevron is there
+              // so it reads as tappable — a bold heading alone gives no hint
+              Expanded(
+                child: GestureDetector(
+                  onTap: () => _openContact(job),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Flexible so a long name truncates instead of overflowing
+                      Flexible(
+                        child: Text(job['name'] ?? '',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 18.0, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right,
+                          size: 18.0, color: AppColors.muted),
+                    ],
+                  ),
+                ),
+              ),
+              Text(job['price'] ?? '',
+                style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 3.0),
+
+          Text('${job['service'] ?? ''} · ${job['address'] ?? ''}',
+            style: const TextStyle(fontSize: 12.0, color: AppColors.muted),
+          ),
+          const SizedBox(height: 14.0),
+
+          // The two things you actually do with a next job
+          Row(
+            children: [
+              Expanded(
+                child: _jobActionButton(
+                  icon: Icons.phone_outlined,
+                  label: 'Call',
+                  onTap: () => _callClient(job),
+                ),
+              ),
+              const SizedBox(width: 10.0),
+              Expanded(
+                child: _jobActionButton(
+                  icon: Icons.near_me_outlined,
+                  label: 'Navigate',
+                  onTap: () => _navigateToJob(job),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Outlined button used for Call and Navigate. Both look identical, so they
+  // come from one builder rather than being written out twice.
+  Widget _jobActionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6.0),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6.0),
+            border: Border.all(color: AppColors.primary),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 16.0, color: AppColors.primary),
+              const SizedBox(width: 6.0),
+              Text(label,
+                style: const TextStyle(
+                  fontSize: 13.0,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ── Tasks summary line ─────────────────────────────────────────────────────
+
+  Widget _buildTasksSummary() {
+    // Only mention the counts that aren't zero, so it reads as
+    // 'Tasks · 1 due today · 1 past due' rather than listing three zeroes
+    final parts = <String>[
+      if (kTasksDueToday > 0) '$kTasksDueToday due today',
+      if (kTasksPastDue  > 0) '$kTasksPastDue past due',
+      if (kTasksDueSoon  > 0) '$kTasksDueSoon due soon',
+    ];
+
+    return Material(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(6.0),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6.0),
+        // Calls back up to HomePage, which switches to the Tasks tab
+        onTap: widget.onViewTasks,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
+          child: Row(
+            children: [
+              const Icon(Icons.check_circle_outline,
+                  size: 18.0, color: AppColors.muted),
+              const SizedBox(width: 10.0),
+              Expanded(
+                child: Text(
+                  parts.isEmpty ? 'No tasks due' : 'Tasks · ${parts.join(' · ')}',
+                  style: const TextStyle(fontSize: 13.0),
+                ),
+              ),
+              const Icon(Icons.chevron_right, size: 18.0, color: AppColors.muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -125,180 +355,15 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Tasks',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16.0,
-              ),
-            ),
-            SizedBox(height: 8.0),
-            Row(
-                  children: [
-                    Expanded(child: 
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            selectedTaskFilter = 0; // Due Today
-                          });
-                        },
-                        child: Container(
-                          margin: EdgeInsets.all(3.0),
-                          padding: EdgeInsets.all(8.0),
-                          //width: 120,
-                          height: 85,
-                          decoration: 
-                            BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(6.0),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: AppColors.shadow,
-                                  blurRadius: 8.0,
-                                  offset: Offset(0, 2)
-                                )
-                              ]
-                            ),
-                            child: 
-                              Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text('Due Today',
-                                      style: TextStyle(
-                                        color: AppColors.primary,
-                                        fontSize: 14.0,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      ),
-                                      Spacer(),
-                                      Icon(Icons.task_outlined,
-                                        color: AppColors.primary,
-                                      ),
-                                    ],
-                                  ),
-                                  Spacer(),
-                                  Text('0',
-                                    style: TextStyle(
-                                      color: AppColors.primary,
-                                      fontSize: 30.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                        ),
-                      ),
-                    ),
-                    Expanded(child: 
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            selectedTaskFilter = 1; //Due Soon
-                          });
-                        },
-                        child: Container(
-                          margin: EdgeInsets.all(3.0),
-                          padding: EdgeInsets.all(8.0),
-                          //width: 120,
-                          height: 85,
-                          decoration: 
-                            BoxDecoration(
-                              color: AppColors.warning.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(6.0),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: AppColors.shadow,
-                                  blurRadius: 8.0,
-                                  offset: Offset(0, 2)
-                                ),
-                              ],
-                            ),
-                          child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text('Due Soon',
-                                      style: TextStyle(
-                                        color: AppColors.warning,
-                                        fontSize: 14.0,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      ),
-                                      Spacer(),
-                                      Icon(Icons.hourglass_top_outlined,
-                                        color: AppColors.warning,
-                                      ),
-                                    ],
-                                  ),
-                                  Spacer(),
-                                  Text('1',
-                                    style: TextStyle(
-                                      color: AppColors.warning,
-                                      fontSize: 30.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                        ),
-                      ),
-                    ),
-                    Expanded(child: 
-                    InkWell (
-                      onTap: () {
-                        setState(() {
-                          selectedTaskFilter = 2;
-                        });
-                      }, // Due Later
-                      child: Container(
-                        margin: EdgeInsets.all(3.0),
-                        padding: EdgeInsets.all(8.0),
-                        //width: 120,
-                        height: 85,
-                        decoration: 
-                          BoxDecoration(
-                            color: AppColors.danger.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(6.0),
-                            boxShadow: const [
-                              BoxShadow(
-                                color: AppColors.shadow,
-                                blurRadius: 8.0,
-                                offset: Offset(0, 2)
-                              )
-                            ]
-                          ),
-                          child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text('Past Due',
-                                      style: TextStyle(
-                                        color: AppColors.danger,
-                                        fontSize: 14.0,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      ),
-                                      Spacer(),
-                                      Icon(Icons.warning_amber,
-                                        color: AppColors.danger,
-                                      ),
-                                    ],
-                                  ),
-                                  Spacer(),
-                                  Text('2',
-                                    style: TextStyle(
-                                      color: AppColors.danger,
-                                      fontSize: 30.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+            // The one thing that matters first thing in the morning:
+            // where am I going next, and what do I need to get there
+            _buildNextJobCard(),
+
+            const SizedBox(height: 12.0),
+
+            // Tasks as a single line. Three tiles spent a third of the screen
+            // showing three single digits
+            _buildTasksSummary(),
 
 
       // REVENUE THIS MONTH * ACTIVE CLIENTS * JOBS TODAY * OVERDUE PAYMENTS

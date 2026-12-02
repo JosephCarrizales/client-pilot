@@ -52,6 +52,36 @@ final List<Map<String, String>> kScheduledJobs = [
   {'name': 'Karen Mills',    'service': 'Pressure Washing',    'date': _dayFromToday(12), 'time': '9:30 AM',  'price': '\$150', 'status': 'Pending', 'phone': '555-222-3333', 'email': 'karen@example.com',  'schedule': 'One-off',         'address': '31 Sunset Blvd',  'notes': 'Quoted over the phone — confirm before starting.'},
 ];
 
+// Tasks, moved here out of the Tasks page so the dashboard can count them too.
+// Same reason kContacts lives here. Dates are relative to today like the jobs
+// above — the old fixed July dates read as months overdue by December.
+final List<Map<String, String>> kTasks = [
+  {
+    'title':      'Follow up on payment',
+    'clientName': 'Tom Harrington',
+    'dueDate':    _dayFromToday(-3),   // negative = already past due
+    'priority':   'High',
+    'status':     'Pending',
+    'taskType':   'Call',
+  },
+  {
+    'title':      'Send invoice',
+    'clientName': 'Karen Mills',
+    'dueDate':    _dayFromToday(0),
+    'priority':   'Normal',
+    'status':     'Pending',
+    'taskType':   'Email',
+  },
+  {
+    'title':      'Send pressure washing quote',
+    'clientName': 'Derek Liu',
+    'dueDate':    _dayFromToday(3),
+    'priority':   'Normal',
+    'status':     'Pending',
+    'taskType':   'Email',
+  },
+];
+
 // ── Dashboard figures ────────────────────────────────────────────────────────
 // Everything below is READ-ONLY and derived from the two lists above. The
 // dashboard used to hardcode these numbers, which meant it claimed 38 clients
@@ -119,3 +149,84 @@ int get kOverdueTotal => kContacts
 // Overdue chips on the Payment Status card.
 int kClientsWithStatus(String status) =>
     kContacts.where((c) => c['status'] == status).length;
+
+// Finds the real contact record by name, or null if there isn't one.
+// Jobs and payment rows carry copies of a contact's details, so anything that
+// needs to act on the source record — editing it, opening its page — has to
+// look it up rather than trusting the copy it was handed.
+Map<String, String>? kContactByName(String? name) {
+  for (final c in kContacts) {
+    if (c['name'] == name) return c;
+  }
+  return null;
+}
+
+// ── Task counts ──────────────────────────────────────────────────────────────
+// Dates are 'YYYY-MM-DD' strings, so comparing them with compareTo sorts and
+// compares correctly without parsing anything into a DateTime first.
+
+int get kTasksDueToday =>
+    kTasks.where((t) => t['dueDate'] == _dayFromToday(0)).length;
+
+// Due within the next week, not counting today.
+int get kTasksDueSoon {
+  final tomorrow  = _dayFromToday(1);
+  final weekOut   = _dayFromToday(7);
+  return kTasks.where((t) {
+    final due = t['dueDate'] ?? '';
+    return due.compareTo(tomorrow) >= 0 && due.compareTo(weekOut) <= 0;
+  }).length;
+}
+
+int get kTasksPastDue => kTasks
+    .where((t) => (t['dueDate'] ?? '').compareTo(_dayFromToday(0)) < 0)
+    .length;
+
+// ── Next job ─────────────────────────────────────────────────────────────────
+
+// The soonest job that hasn't started yet — later today if any are left,
+// otherwise the first one on a future day. Null when nothing is scheduled.
+Map<String, String>? get kNextJob {
+  final now        = DateTime.now();
+  final today      = _dayFromToday(0);
+  final minutesNow = now.hour * 60 + now.minute;
+
+  final upcoming = kScheduledJobs.where((j) {
+    final date = j['date'] ?? '';
+    // A later day always counts
+    if (date.compareTo(today) > 0) return true;
+    // An earlier day never does
+    if (date != today) return false;
+    // Today, so it only counts if the start time is still ahead of us
+    return minutesOfDay(j['time']!) > minutesNow;
+  }).toList();
+
+  if (upcoming.isEmpty) return null;
+
+  upcoming.sort((a, b) {
+    final byDate = a['date']!.compareTo(b['date']!);
+    if (byDate != 0) return byDate;
+    return minutesOfDay(a['time']!).compareTo(minutesOfDay(b['time']!));
+  });
+
+  return upcoming.first;
+}
+
+// 'Today · 8:00 AM', 'Tomorrow · 9:00 AM', or 'Wed, Dec 3 · 10:30 AM'.
+// Deliberately an absolute time rather than 'in 40 min' — a relative label
+// would need a timer to stay honest, and a stale one is worse than a clock time.
+String kJobWhenLabel(Map<String, String> job) {
+  final date = job['date'] ?? '';
+  final time = job['time'] ?? '';
+
+  if (date == _dayFromToday(0)) return 'Today · $time';
+  if (date == _dayFromToday(1)) return 'Tomorrow · $time';
+
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const months   = ['Jan','Feb','Mar','Apr','May','Jun',
+                    'Jul','Aug','Sep','Oct','Nov','Dec'];
+  final d = DateTime.parse(date);
+
+  // weekday counts 1-7 from Monday and month 1-12, so both need -1 here
+  return '${weekdays[d.weekday - 1]}, ${months[d.month - 1]} ${d.day} · $time';
+}
